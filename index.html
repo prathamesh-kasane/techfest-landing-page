@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techfest 2026 | 30th Edition — An Aetherial Renaissance | IIT Bombay</title>
+  <meta name="description" content="Official landing page for Techfest, IIT Bombay — 30th Edition: An Aetherial Renaissance. 16–18 December 2026, Powai, Mumbai. Asia's Largest Science & Technology Festival." />
+
+  <!-- Google Fonts: Cormorant Garamond (Renaissance Serif), Space Grotesk (Geometric Futurism), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07080B',
+            slateDeep: '#0E1117',
+            slateCard: '#121620',
+            gold: '#D4AF6A',
+            champagne: '#F4E2B8',
+            cyanPulse: '#38E8FF',
+            crimson: '#FF4D6D',
+            alabaster: '#F3F0E8',
+            muted: '#8B93A7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       AETHERIAL RENAISSANCE — 2D EDITORIAL DESIGN TOKENS & MOTION SYSTEM
+       Strict 2D Craft: Zero 3D transforms, zero WebGL, crisp hairlines & vectors
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #07080B;
+      --bg-surface: #0E1117;
+      --hairline: rgba(212, 175, 106, 0.18);
+      --hairline-bright: rgba(212, 175, 106, 0.45);
+      --gold: #D4AF6A;
+      --champagne: #F4E2B8;
+      --cyan: #38E8FF;
+      --crimson: #FF4D6D;
+      --alabaster: #F3F0E8;
+      --muted: #8B93A7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--alabaster);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Editorial Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 106, 0.3);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 106, 0.65);
+    }
+
+    /* Subtle Film Grain Overlay (Pure CSS Inline SVG Noise — 2D) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Architectural Hairline Utilities */
+    .hairline {
+      border-color: var(--hairline);
+    }
+    .hairline-card {
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.92) 0%, rgba(11, 13, 19, 0.96) 100%);
+      border: 1px solid var(--hairline);
+      position: relative;
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hairline-card:hover {
+      border-color: rgba(212, 175, 106, 0.45);
+    }
+
+    /* Corner Registration Brackets for 2D Blueprint Cards */
+    .blueprint-brackets::before,
+    .blueprint-brackets::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      transition: border-color 0.3s ease, width 0.3s ease, height 0.3s ease;
+    }
+    .blueprint-brackets::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1.5px solid rgba(212, 175, 106, 0.4);
+      border-left: 1.5px solid rgba(212, 175, 106, 0.4);
+      border-top-left-radius: 10px;
+    }
+    .blueprint-brackets::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1.5px solid rgba(212, 175, 106, 0.4);
+      border-right: 1.5px solid rgba(212, 175, 106, 0.4);
+      border-bottom-right-radius: 10px;
+    }
+    .blueprint-brackets:hover::before,
+    .blueprint-brackets:hover::after {
+      border-color: var(--champagne);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Gold Gradient Editorial Text */
+    .text-gold-gradient {
+      background: linear-gradient(110deg, #F4E2B8 0%, #D4AF6A 48%, #F8EBD0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Pure 2D Astrolabe Ring Rotations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 90s linear infinite;
+      transform-origin: center;
+    }
+    .animate-spin-reverse {
+      animation: spinReverse 64s linear infinite;
+      transform-origin: center;
+    }
+    .animate-spin-medium {
+      animation: spinSlow 36s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Dual-Direction Infinite Marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 42s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 48s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* 2D Audio Waveform Equalizer Bars (Technoholix Card) */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.2s ease-in-out infinite;
+    }
+
+    /* 2D Radar Sweep (Robowars Telemetry) */
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .radar-sweep {
+      transform-origin: 60px 60px;
+      animation: radarSweep 4s linear infinite;
+    }
+
+    /* 2D Metallic Gold Sheen Sweep on TF-ID Digital Pass (Pure 2D translateX) */
+    .pass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .pass-sheen::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(244, 226, 184, 0.05) 35%,
+        rgba(244, 226, 184, 0.22) 50%,
+        rgba(56, 232, 255, 0.08) 60%,
+        transparent 100%
+      );
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .pass-sheen:hover::after {
+      left: 140%;
+    }
+
+    /* Scroll Reveal Animations (Pure 2D opacity + translateY) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Blueprint Dotted Grid Background */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(212, 175, 106, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 106, 0.055) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Custom Desktop 2D Cursor Follower Ring */
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 90;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
+      display: none;
+    }
+    #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background-color: #D4AF6A;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 91;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-ring, #cursor-dot {
+        display: block;
+      }
+    }
+    #cursor-ring.is-hovering {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(56, 232, 255, 0.8);
+      background-color: rgba(56, 232, 255, 0.06);
+    }
+
+    /* Monumental Outlined Footer Wordmark */
+    .wordmark-outline {
+      -webkit-text-stroke: 1px rgba(212, 175, 106, 0.38);
+      color: transparent;
+      transition: -webkit-text-stroke-color 0.4s ease, color 0.4s ease;
+    }
+    .wordmark-outline:hover {
+      -webkit-text-stroke-color: rgba(244, 226, 184, 0.85);
+      color: rgba(212, 175, 106, 0.06);
+    }
+
+    /* Hide scrollbar cleanly for horizontal timeline */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-alabaster selection:bg-gold/30 selection:text-champagne">
+
+  <!-- Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[80] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-champagne to-cyanPulse transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Subtle Film Grain Layer -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom 2D Cursor Follower (Desktop Fine Pointer Only) -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- =========================================================================
+       SECTION 1: TOP UTILITY TELEMETRY BAR + STICKY GLASS NAVBAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 w-full">
+    <!-- Micro Telemetry Bar -->
+    <div class="bg-[#050609]/95 border-b hairline text-[11px] font-mono tracking-wider text-muted">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <!-- Live Countdown to 16 Dec 2026 -->
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanPulse opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyanPulse"></span>
+          </span>
+          <span class="text-alabaster/80 hidden sm:inline">T-MINUS:</span>
+          <div id="live-countdown" class="text-champagne font-semibold tracking-widest" aria-live="off">
+            00D : 00H : 00M : 00S
+          </div>
+        </div>
+
+        <!-- Coordinates -->
+        <div class="hidden md:flex items-center gap-2 text-muted">
+          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+          <span>19.1334° N, 72.9133° E · IIT BOMBAY</span>
+        </div>
+
+        <!-- Edition Stamp -->
+        <div class="flex items-center gap-2 text-gold">
+          <span class="px-2 py-0.5 rounded-full border border-gold/30 bg-gold/10 text-[10px] tracking-widest">30TH EDITION · EST. 1998</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Glass Navbar -->
+    <nav class="bg-obsidian/80 backdrop-blur-xl border-b hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo (Pure 2D Geometric Astrolabe Emblem SVG) -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 flex items-center justify-center rounded-xl border border-gold/35 bg-slateDeep group-hover:border-champagne transition-colors">
+            <svg class="w-7 h-7 text-gold group-hover:text-champagne transition-colors" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+              <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="1.2" />
+              <path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.5" />
+              <polygon points="20,6 24,20 20,34 16,20" stroke="#38E8FF" stroke-width="1.2" fill="rgba(56,232,255,0.12)" />
+              <circle cx="20" cy="20" r="2.2" fill="#F4E2B8" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="font-sans font-bold tracking-[0.14em] text-base sm:text-lg text-alabaster">TECHFEST</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">XXX</span>
+            </div>
+            <p class="font-mono text-[10px] tracking-[0.22em] text-muted uppercase">IIT Bombay · 2026</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center gap-7 text-xs font-mono tracking-widest uppercase text-muted">
+          <a href="#legacy" class="hover:text-champagne transition-colors py-2">Legacy</a>
+          <a href="#robowars" class="hover:text-champagne transition-colors py-2 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>Robowars
+          </a>
+          <a href="#competitions" class="hover:text-champagne transition-colors py-2">Competitions</a>
+          <a href="#workshops" class="hover:text-champagne transition-colors py-2">Workshops</a>
+          <a href="#exhibitions" class="hover:text-champagne transition-colors py-2">Exhibitions</a>
+          <a href="#ca-program" class="hover:text-champagne transition-colors py-2">CA Program</a>
+        </div>
+
+        <!-- CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openPassModal()"
+            class="interactive-cta relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-champagne text-obsidian font-mono font-semibold text-xs tracking-widest uppercase shadow-[0_0_24px_rgba(212,175,106,0.22)] hover:shadow-[0_0_32px_rgba(212,175,106,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M7 9h4M7 13h10M15 9h2" />
+            </svg>
+            <span>GET TF-ID</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="lg:hidden p-2.5 rounded-xl border hairline text-alabaster hover:border-gold/60 transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 7h16M4 12h16M10 17h10" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Slide-Over Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[75] hidden" aria-hidden="true">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-slateDeep border-l hairline p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b hairline">
+          <span class="font-mono text-xs tracking-widest text-gold uppercase">NAVIGATION // XXX</span>
+          <button id="mobile-drawer-close" type="button" aria-label="Close Menu" class="p-2 rounded-lg border hairline text-muted hover:text-alabaster">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-2 font-mono text-sm tracking-wider uppercase">
+          <a href="#legacy" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors">01. Legacy</a>
+          <a href="#robowars" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors flex items-center justify-between">
+            <span>02. Robowars</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-crimson/20 text-crimson">LIVE</span>
+          </a>
+          <a href="#competitions" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors">03. Competitions</a>
+          <a href="#workshops" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors">04. Workshops</a>
+          <a href="#exhibitions" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors">05. Exhibitions</a>
+          <a href="#ca-program" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-gold/10 hover:text-champagne transition-colors">06. CA Program</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t hairline space-y-3">
+        <p class="font-mono text-[11px] text-muted">16–18 DEC 2026 · IIT BOMBAY, POWAI</p>
+        <button
+          type="button"
+          onclick="closeMobileDrawer(); openPassModal();"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-champagne text-obsidian font-mono font-semibold text-xs tracking-widest uppercase"
+        >
+          Generate Free TF-ID
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 2: MONUMENTAL HERO SECTION (2D CANVAS + VITRUVIAN SVG)
+       ========================================================================= -->
+  <section id="top" class="relative min-h-[90vh] flex flex-col justify-between overflow-hidden border-b hairline">
+    <!-- Interactive 2D HTML5 Canvas Constellation & Astrolabe Backdrop -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Subtle Radial Vignette for Editorial Contrast -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(212,175,106,0.08)_0%,rgba(7,8,11,0.55)_52%,rgba(7,8,11,0.96)_100%)] pointer-events-none z-[1]"></div>
+
+    <!-- Precision Animated 2D SVG Concentric Astrolabe & XXX Watermark -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[2] overflow-hidden opacity-75">
+      <svg class="w-[760px] h-[760px] max-w-[135vw] max-h-[135vw]" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <!-- Subtle Giant Roman Numeral XXX Blueprint Watermark -->
+        <text x="400" y="458" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="250" font-weight="600" letter-spacing="18" fill="none" stroke="rgba(212,175,106,0.11)" stroke-width="1.2">XXX</text>
+
+        <!-- Outer Graduated Degree Ring (Slow Clockwise) -->
+        <g class="animate-spin-slow">
+          <circle cx="400" cy="400" r="360" stroke="rgba(212,175,106,0.18)" stroke-width="1" stroke-dasharray="2 8" />
+          <circle cx="400" cy="400" r="345" stroke="rgba(212,175,106,0.12)" stroke-width="0.8" />
+          <!-- Cardinal Astrolabe Nodes -->
+          <circle cx="400" cy="40" r="4" fill="#D4AF6A" />
+          <circle cx="760" cy="400" r="3" fill="#38E8FF" />
+          <circle cx="400" cy="760" r="4" fill="#D4AF6A" />
+          <circle cx="40" cy="400" r="3" fill="#38E8FF" />
+          <!-- Arc Ticks -->
+          <path d="M400 26v24M400 750v24M26 400h24M750 400h24" stroke="#D4AF6A" stroke-width="1.2" stroke-opacity="0.55" />
+        </g>
+
+        <!-- Mid Vitruvian Inscribed Geometry (Slow Counter-Clockwise) -->
+        <g class="animate-spin-reverse">
+          <circle cx="400" cy="400" r="275" stroke="rgba(212,175,106,0.22)" stroke-width="1" stroke-dasharray="14 6 2 6" />
+          <rect x="206" y="206" width="388" height="388" stroke="rgba(212,175,106,0.11)" stroke-width="0.9" />
+          <polygon points="400,125 638,537 162,537" stroke="rgba(56,232,255,0.12)" stroke-width="0.9" fill="none" />
+          <circle cx="400" cy="125" r="3" fill="#38E8FF" />
+          <circle cx="638" cy="537" r="2.5" fill="#D4AF6A" />
+          <circle cx="162" cy="537" r="2.5" fill="#D4AF6A" />
+        </g>
+
+        <!-- Inner Orbital Compass Ring -->
+        <g class="animate-spin-medium">
+          <circle cx="400" cy="400" r="190" stroke="rgba(244,226,184,0.15)" stroke-width="0.9" stroke-dasharray="4 10" />
+          <line x1="210" y1="400" x2="590" y2="400" stroke="rgba(212,175,106,0.09)" stroke-width="0.8" />
+          <line x1="400" y1="210" x2="400" y2="590" stroke="rgba(212,175,106,0.09)" stroke-width="0.8" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Main Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 flex-1 flex flex-col items-center justify-center text-center">
+      <!-- Eyebrow Pill -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/30 bg-slateDeep/80 backdrop-blur-md mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span class="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-champagne">
+          Asia's Largest Science &amp; Technology Festival · 16–18 Dec 2026
+        </span>
+      </div>
+
+      <!-- Editorial Headline -->
+      <h1 class="max-w-5xl mx-auto leading-[0.95] tracking-tight">
+        <span class="block font-sans font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[84px] text-alabaster tracking-[0.04em] uppercase">
+          AN AETHERIAL
+        </span>
+        <span class="block font-serif italic font-semibold text-6xl sm:text-8xl md:text-[106px] lg:text-[124px] text-gold-gradient -mt-1 sm:-mt-3 pr-2">
+          Renaissance
+        </span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-6 sm:mt-8 max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-muted leading-relaxed">
+        Celebrating <span class="text-alabaster font-medium">30 years of engineering spectacle</span> at IIT Bombay, Powai — where classical curiosity converges with autonomous AI, combat robotics, and frontier deep tech.
+      </p>
+
+      <!-- Dual CTAs -->
+      <div class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <button
+          type="button"
+          onclick="openPassModal()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-gold via-champagne to-gold text-obsidian font-mono font-semibold text-xs sm:text-sm tracking-[0.15em] uppercase shadow-[0_0_35px_rgba(212,175,106,0.28)] hover:shadow-[0_0_48px_rgba(212,175,106,0.48)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+        >
+          <span>Generate Free TF-ID Pass</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <a
+          href="#competitions"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl border border-gold/35 bg-slateDeep/70 backdrop-blur-md text-alabaster font-mono font-medium text-xs sm:text-sm tracking-[0.15em] uppercase hover:border-cyanPulse hover:text-cyanPulse transition-all"
+        >
+          <span>Explore 300+ Events</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Subtle Editorial Coordinates & Edition Caption -->
+      <div class="mt-10 flex items-center gap-4 font-mono text-[11px] text-muted/80 tracking-widest uppercase">
+        <span>POWAI CAMPUS</span>
+        <span class="text-gold/50">•</span>
+        <span>TECHFEST.ORG</span>
+        <span class="text-gold/50">•</span>
+        <span>FREE ENTRY WITH TF-ID</span>
+      </div>
+    </div>
+
+    <!-- Bottom Live Metric Strip (Animated Count-Up on View) -->
+    <div id="hero-metrics" class="relative z-10 border-t hairline bg-slateDeep/75 backdrop-blur-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-gold/15">
+        <div class="py-5 px-4 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-champagne">
+            <span class="count-up" data-target="180000" data-format="indian">1,80,000</span><span class="text-gold">+</span>
+          </div>
+          <div class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">Footfall</div>
+        </div>
+        <div class="py-5 px-4 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-champagne">
+            <span class="count-up" data-target="300" data-format="plain">300</span><span class="text-gold">+</span>
+          </div>
+          <div class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">Events</div>
+        </div>
+        <div class="py-5 px-4 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-cyanPulse">
+            ₹<span class="count-up" data-target="50" data-format="plain">50</span>L+
+          </div>
+          <div class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">Prize Pool</div>
+        </div>
+        <div class="py-5 px-4 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-champagne">
+            <span class="count-up" data-target="2500" data-format="comma">2,500</span><span class="text-gold">+</span>
+          </div>
+          <div class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">Colleges</div>
+        </div>
+        <div class="py-5 px-4 text-center col-span-2 sm:col-span-1">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-alabaster">
+            <span class="count-up" data-target="30" data-format="plain">30</span><span class="text-gold text-xl">th</span>
+          </div>
+          <div class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">Edition</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: INFINITE DUAL-DIRECTION MARQUEE TICKER
+       ========================================================================= -->
+  <section aria-label="Festival Tracks Ticker" class="marquee-wrapper border-b hairline bg-[#0A0C12] overflow-hidden select-none">
+    <!-- Row 1: Left Scrolling -->
+    <div class="py-3.5 border-b hairline">
+      <div class="marquee-track-left font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-champagne/90">
+        <div class="flex items-center gap-8 pr-8">
+          <span class="text-crimson font-semibold">ROBOWARS</span><span class="text-gold/50">✦</span>
+          <span>AGENTX</span><span class="text-gold/50">✦</span>
+          <span>TRUEFOUNDRY FORGE-A-THON</span><span class="text-gold/50">✦</span>
+          <span class="text-cyanPulse">DRONE SOCCER</span><span class="text-gold/50">✦</span>
+          <span>AYUSHTECH INNOVATE</span><span class="text-gold/50">✦</span>
+          <span>PROTO HOLOGRAM</span><span class="text-gold/50">✦</span>
+          <span class="text-gold">TECHNOHOLIX</span><span class="text-gold/50">✦</span>
+          <span>SUMMITS</span><span class="text-gold/50">✦</span>
+          <span>WORKSHOPS</span><span class="text-gold/50">✦</span>
+          <span>ZEROCODE</span><span class="text-gold/50">✦</span>
+          <span>AEROMODELLING</span><span class="text-gold/50">✦</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span class="text-crimson font-semibold">ROBOWARS</span><span class="text-gold/50">✦</span>
+          <span>AGENTX</span><span class="text-gold/50">✦</span>
+          <span>TRUEFOUNDRY FORGE-A-THON</span><span class="text-gold/50">✦</span>
+          <span class="text-cyanPulse">DRONE SOCCER</span><span class="text-gold/50">✦</span>
+          <span>AYUSHTECH INNOVATE</span><span class="text-gold/50">✦</span>
+          <span>PROTO HOLOGRAM</span><span class="text-gold/50">✦</span>
+          <span class="text-gold">TECHNOHOLIX</span><span class="text-gold/50">✦</span>
+          <span>SUMMITS</span><span class="text-gold/50">✦</span>
+          <span>WORKSHOPS</span><span class="text-gold/50">✦</span>
+          <span>ZEROCODE</span><span class="text-gold/50">✦</span>
+          <span>AEROMODELLING</span><span class="text-gold/50">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Right Scrolling -->
+    <div class="py-2.5 bg-obsidian/70">
+      <div class="marquee-track-right font-serif italic text-base sm:text-lg tracking-wider text-muted">
+        <div class="flex items-center gap-10 pr-10">
+          <span>16–18 December 2026</span><span class="text-gold/40">·</span>
+          <span class="text-alabaster/80">IIT Bombay, Powai, Mumbai</span><span class="text-gold/40">·</span>
+          <span>30th Edition — An Aetherial Renaissance</span><span class="text-gold/40">·</span>
+          <span class="text-gold">₹50,00,000+ Total Prize Pool</span><span class="text-gold/40">·</span>
+          <span>Global Humanoid Conclave</span><span class="text-gold/40">·</span>
+          <span>16 National &amp; 3 International Zonals</span><span class="text-gold/40">·</span>
+        </div>
+        <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+          <span>16–18 December 2026</span><span class="text-gold/40">·</span>
+          <span class="text-alabaster/80">IIT Bombay, Powai, Mumbai</span><span class="text-gold/40">·</span>
+          <span>30th Edition — An Aetherial Renaissance</span><span class="text-gold/40">·</span>
+          <span class="text-gold">₹50,00,000+ Total Prize Pool</span><span class="text-gold/40">·</span>
+          <span>Global Humanoid Conclave</span><span class="text-gold/40">·</span>
+          <span>16 National &amp; 3 International Zonals</span><span class="text-gold/40">·</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: 30TH EDITION MANIFESTO & INTERACTIVE VERTICALS BENTO GRID
+       ========================================================================= -->
+  <section id="exhibitions" class="relative py-20 sm:py-28 border-b hairline blueprint-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Editorial Section Header -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="font-mono text-xs tracking-[0.24em] text-gold uppercase mb-3">01 // THE 30TH EDITION MANIFESTO</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-alabaster">
+            Six Pillars of the <span class="font-serif italic font-semibold text-gold-gradient">Renaissance</span>
+          </h2>
+        </div>
+        <p class="max-w-xl text-sm sm:text-base text-muted leading-relaxed">
+          From three decades of student-led engineering ambition to Asia's defining frontier technology gathering — explore the flagship verticals shaping December 2026 across IIT Bombay.
+        </p>
+      </div>
+
+      <!-- Asymmetric Editorial Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+
+        <!-- CARD 1: INTERNATIONAL ROBOWARS (Wide Featured Card: 4 cols) -->
+        <article class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-8 md:col-span-4 flex flex-col justify-between overflow-hidden group">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/15 border border-crimson/40">
+              <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-crimson font-semibold">LIVE ARENA TELEMETRY</span>
+            </div>
+            <span class="font-mono text-xs text-muted">OAT ARENA · IIT BOMBAY</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+            <div class="sm:col-span-7">
+              <h3 class="text-2xl sm:text-3xl font-bold text-alabaster group-hover:text-champagne transition-colors">
+                International Robowars
+              </h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Titanium wedges, 250 km/h kinetic spinners, and 25+ international combat teams colliding inside a bulletproof polycarbonate colosseum for <span class="text-alabaster font-medium">₹10,00,000</span>.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a href="#robowars" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gold/40 bg-gold/10 text-champagne font-mono text-xs tracking-wider uppercase hover:bg-gold hover:text-obsidian transition-colors">
+                  <span>Inspect Weight Classes</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <span class="font-mono text-[11px] text-muted">1.5M+ LIVESTREAM VIEWS</span>
+              </div>
+            </div>
+
+            <!-- Pure 2D SVG Radar + Oscilloscope Telemetry Graphic -->
+            <div class="sm:col-span-5 flex items-center justify-center">
+              <div class="w-full max-w-[230px] rounded-xl border hairline bg-[#080A0F] p-3">
+                <svg viewBox="0 0 220 120" class="w-full h-auto" aria-label="Robowars 2D Radar Telemetry">
+                  <!-- Radar Left -->
+                  <g transform="translate(0,0)">
+                    <circle cx="60" cy="60" r="48" stroke="rgba(212,175,106,0.22)" stroke-width="1" fill="rgba(255,77,109,0.03)" />
+                    <circle cx="60" cy="60" r="32" stroke="rgba(212,175,106,0.18)" stroke-width="0.8" stroke-dasharray="3 3" fill="none" />
+                    <circle cx="60" cy="60" r="16" stroke="rgba(255,77,109,0.3)" stroke-width="0.8" fill="none" />
+                    <line x1="12" y1="60" x2="108" y2="60" stroke="rgba(212,175,106,0.15)" stroke-width="0.8" />
+                    <line x1="60" y1="12" x2="60" y2="108" stroke="rgba(212,175,106,0.15)" stroke-width="0.8" />
+                    <!-- Sweep Cone -->
+                    <g class="radar-sweep">
+                      <path d="M60 60 L60 12 A48 48 0 0 1 102 36 Z" fill="rgba(255,77,109,0.22)" />
+                      <line x1="60" y1="60" x2="60" y2="12" stroke="#FF4D6D" stroke-width="1.5" />
+                    </g>
+                    <circle cx="78" cy="40" r="3" fill="#FF4D6D" />
+                    <circle cx="43" cy="74" r="2.5" fill="#38E8FF" />
+                  </g>
+                  <!-- Oscilloscope Right -->
+                  <g transform="translate(122, 16)">
+                    <rect x="0" y="0" width="88" height="88" rx="6" stroke="rgba(212,175,106,0.18)" fill="rgba(14,17,23,0.9)" />
+                    <path d="M6 44 L18 44 L24 22 L32 68 L40 16 L49 72 L57 34 L65 52 L72 44 L82 44" stroke="#38E8FF" stroke-width="1.6" fill="none" stroke-linejoin="round" />
+                    <text x="8" y="14" fill="#8B93A7" font-family="JetBrains Mono" font-size="7">KINETIC_RPM</text>
+                    <text x="8" y="81" fill="#F4E2B8" font-family="JetBrains Mono" font-size="8">18,400 RPM</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: EXHIBITIONS (2 cols) -->
+        <article class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl border border-cyanPulse/30 bg-cyanPulse/10 flex items-center justify-center text-cyanPulse">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+              <span class="font-mono text-[10px] tracking-widest uppercase text-cyanPulse">FREE WITH TF-ID</span>
+            </div>
+            <h3 class="text-xl font-bold text-alabaster group-hover:text-champagne transition-colors">Exhibitions</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Experience <span class="text-alabaster">Proto Hologram</span> telepresence, the <span class="text-alabaster">Global Humanoid Conclave</span>, and deep-tech breakthroughs at <span class="text-alabaster">R&amp;D TechConnect</span>.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex flex-wrap gap-2 font-mono text-[10px] text-champagne/90">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border hairline">PROTO HOLOGRAM</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border hairline">HUMANOIDS</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border hairline">R&amp;D LABS</span>
+          </div>
+        </article>
+
+        <!-- CARD 3: KEYNOTE LECTURES & SUMMITS (2 cols) -->
+        <article class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl border border-gold/30 bg-gold/10 flex items-center justify-center text-gold">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
+                  <path d="M18 4l2 2M6 4L4 6" stroke-opacity="0.6" />
+                </svg>
+              </div>
+              <span class="font-mono text-[10px] tracking-widest uppercase text-muted">CONVOCATION HALL</span>
+            </div>
+            <h3 class="text-xl font-bold text-alabaster group-hover:text-champagne transition-colors">Keynote Lectures &amp; Summits</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Intimate fireside dialogues with Nobel Laureates, ISRO mission directors, defence strategists, and sovereign AI pioneers shaping the next century.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] text-gold">
+            <span>ISRO · AI · DEFENCE</span>
+            <span>3 DAYS</span>
+          </div>
+        </article>
+
+        <!-- CARD 4: TECHNOHOLIX & EDM NIGHT (2 cols) -->
+        <article class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-cyanPulse/35 bg-cyanPulse/10 text-cyanPulse tracking-widest uppercase">
+                AFTER-HOURS
+              </span>
+              <!-- Pure 2D Animated Audio Waveform Visualizer -->
+              <div class="flex items-end gap-1 h-7" aria-hidden="true">
+                <span class="eq-bar w-1 h-4 rounded-full bg-gold" style="animation-delay:0.0s"></span>
+                <span class="eq-bar w-1 h-7 rounded-full bg-cyanPulse" style="animation-delay:0.15s"></span>
+                <span class="eq-bar w-1 h-5 rounded-full bg-champagne" style="animation-delay:0.3s"></span>
+                <span class="eq-bar w-1 h-7 rounded-full bg-crimson" style="animation-delay:0.45s"></span>
+                <span class="eq-bar w-1 h-4 rounded-full bg-cyanPulse" style="animation-delay:0.6s"></span>
+                <span class="eq-bar w-1 h-6 rounded-full bg-gold" style="animation-delay:0.2s"></span>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-alabaster group-hover:text-champagne transition-colors">Technoholix &amp; EDM Night</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              When the labs go dark, the Gymkhana grounds ignite — synchronized laser architecture, global electronic headliners, and kinetic audiovisuals.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] text-muted">
+            <span>GYMKHANA GROUNDS</span>
+            <span class="text-champagne">16–18 DEC · 7 PM</span>
+          </div>
+        </article>
+
+        <!-- CARD 5: CAMPUS ACCOMMODATION (2 cols) -->
+        <article class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl border border-gold/30 bg-gold/10 flex items-center justify-center text-gold">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+                  <path d="M9 11h2M13 11h2M9 15h2M13 15h2" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-semibold text-champagne">₹3,999</span>
+            </div>
+            <h3 class="text-xl font-bold text-alabaster group-hover:text-champagne transition-colors">Campus Accommodation</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Live inside the lush IIT Bombay Powai campus from <span class="text-alabaster">15–19 Dec (4D/4N)</span>. Priority fest entry, shuttle access &amp; group discounts available.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between">
+            <span class="font-mono text-[10px] text-muted uppercase">GROUP DISCOUNTS LIVE</span>
+            <button type="button" onclick="openPassModal('Visitor', 'Exhibitions & Keynotes')" class="font-mono text-xs text-gold hover:text-champagne underline underline-offset-4">
+              Request Stay →
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 6: COLLEGE AMBASSADOR (CA) PROGRAM (Full 6 cols Editorial Banner) -->
+        <article id="ca-program" class="reveal hairline-card blueprint-brackets rounded-2xl p-6 sm:p-8 md:col-span-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-[linear-gradient(100deg,rgba(212,175,106,0.09)_0%,rgba(14,17,23,0.96)_45%,rgba(56,232,255,0.06)_100%)]">
+          <div class="flex items-start gap-5">
+            <div class="hidden sm:flex w-14 h-14 shrink-0 rounded-2xl border border-gold/40 bg-obsidian items-center justify-center text-gold">
+              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="16" cy="16" r="12" stroke-dasharray="3 2" />
+                <circle cx="16" cy="9" r="2.2" fill="#F4E2B8" />
+                <circle cx="9.5" cy="20" r="2" fill="#38E8FF" />
+                <circle cx="22.5" cy="20" r="2" fill="#38E8FF" />
+                <path d="M16 11.2L10.8 18.4M16 11.2L21.2 18.4M11.5 20h9" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="font-mono text-[10px] tracking-[0.22em] uppercase px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-champagne">LEADERSHIP NETWORK</span>
+                <span class="font-mono text-[10px] tracking-widest uppercase text-muted">2,500+ COLLEGES ACROSS INDIA</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-alabaster">College Ambassador (CA) Program</h3>
+              <p class="mt-2 max-w-2xl text-sm text-muted leading-relaxed">
+                Represent Techfest, IIT Bombay at your campus. Lead regional contingents, unlock official IIT Bombay leadership certification, exclusive 30th Edition merch, and VIP hospitality passes.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="openPassModal('CA', 'Campus Ambassador')"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold to-champagne text-obsidian font-mono font-semibold text-xs tracking-widest uppercase hover:scale-[1.02] transition-transform"
+            >
+              Enroll as Campus Ambassador
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: FLAGSHIP SPOTLIGHT — INTERNATIONAL ROBOWARS TELEMETRY PANEL
+       ========================================================================= -->
+  <section id="robowars" class="relative py-20 sm:py-28 border-b hairline bg-[#080A0F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Key Telemetry Strip -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] text-crimson uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+            <span>02 // FLAGSHIP COMBAT ARENA</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-alabaster">
+            International <span class="font-serif italic font-semibold text-gold-gradient">Robowars</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="px-4 py-3 rounded-xl border hairline bg-slateDeep/80">
+            <div class="font-mono text-base sm:text-xl font-bold text-champagne">₹10,00,000</div>
+            <div class="font-mono text-[9px] sm:text-[10px] tracking-widest text-muted uppercase mt-0.5">Prize Pool</div>
+          </div>
+          <div class="px-4 py-3 rounded-xl border hairline bg-slateDeep/80">
+            <div class="font-mono text-base sm:text-xl font-bold text-cyanPulse">1.5M+</div>
+            <div class="font-mono text-[9px] sm:text-[10px] tracking-widest text-muted uppercase mt-0.5">Livestream Views</div>
+          </div>
+          <div class="px-4 py-3 rounded-xl border hairline bg-slateDeep/80">
+            <div class="font-mono text-base sm:text-xl font-bold text-crimson">25+</div>
+            <div class="font-mono text-[9px] sm:text-[10px] tracking-widest text-muted uppercase mt-0.5">Intl. Teams</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Weight-Class Selector Tabs -->
+      <div class="reveal mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div id="robo-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Robowars Weight Classes">
+          <!-- Populated & hydrated by JS -->
+        </div>
+        <!-- International Zonal Badges -->
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
+          <span class="text-muted mr-1">ZONALS:</span>
+          <span class="px-2.5 py-1 rounded-md border border-gold/30 bg-gold/10 text-champagne">INDIA</span>
+          <span class="px-2.5 py-1 rounded-md border hairline bg-slateDeep text-alabaster/80">MEXICO</span>
+          <span class="px-2.5 py-1 rounded-md border hairline bg-slateDeep text-alabaster/80">TUNISIA</span>
+          <span class="px-2.5 py-1 rounded-md border hairline bg-slateDeep text-alabaster/80">BANGLADESH</span>
+        </div>
+      </div>
+
+      <!-- Dynamic 2D Blueprint Schematic & Spec Telemetry Panel -->
+      <div class="reveal hairline-card blueprint-brackets rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Crisp 2D SVG Blueprint Schematic Canvas -->
+        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r hairline blueprint-grid relative flex flex-col justify-between min-h-[340px]">
+          <div class="flex items-center justify-between font-mono text-[11px] text-muted">
+            <span id="robo-schematic-code" class="text-cyanPulse">SCHEMATIC // TF-RW-60KG-TITAN</span>
+            <span id="robo-arena-badge" class="px-2.5 py-0.5 rounded border border-crimson/40 bg-crimson/10 text-crimson">HEAVYWEIGHT CLASS</span>
+          </div>
+
+          <!-- Dynamic 2D SVG Container -->
+          <div id="robo-svg-stage" class="my-6 flex items-center justify-center w-full">
+            <!-- Rendered dynamically via JS for each weight class -->
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t hairline font-mono text-[10px] text-muted uppercase">
+            <span id="robo-dimensions">MAX FOOTPRINT: 1200 × 1200 MM</span>
+            <span id="robo-shield">ARENA SHIELD: 16MM POLYCARBONATE</span>
+          </div>
+        </div>
+
+        <!-- Right: Engineering Specs & Archetypes -->
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-slateDeep/70">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-gold uppercase">COMBAT SPECIFICATION</p>
+            <h3 id="robo-class-title" class="mt-1 text-2xl sm:text-3xl font-bold text-alabaster">60 KG Heavyweight</h3>
+            <p id="robo-class-desc" class="mt-3 text-sm text-muted leading-relaxed"></p>
+
+            <!-- Structured Telemetry Grid -->
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+                <div class="font-mono text-[10px] text-muted uppercase">Match Duration</div>
+                <div id="robo-duration" class="mt-1 font-mono text-sm font-semibold text-alabaster">3 MIN BOUT</div>
+              </div>
+              <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+                <div class="font-mono text-[10px] text-muted uppercase">Weapon Tip Cap</div>
+                <div id="robo-speed" class="mt-1 font-mono text-sm font-semibold text-cyanPulse">400 KM/H</div>
+              </div>
+              <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+                <div class="font-mono text-[10px] text-muted uppercase">Arena Floor</div>
+                <div id="robo-floor" class="mt-1 font-mono text-sm font-semibold text-alabaster">12MM AR400 STEEL</div>
+              </div>
+              <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+                <div class="font-mono text-[10px] text-muted uppercase">Category Share</div>
+                <div id="robo-prize" class="mt-1 font-mono text-sm font-semibold text-champagne">₹4,50,000</div>
+              </div>
+            </div>
+
+            <!-- Weapon Archetypes -->
+            <div class="mt-6">
+              <div class="font-mono text-[10px] tracking-widest text-muted uppercase mb-2.5">DOMINANT WEAPON ARCHETYPES</div>
+              <div id="robo-weapons" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t hairline flex items-center justify-between gap-4">
+            <div class="font-mono text-[11px] text-muted">
+              Rulebook Rev. <span class="text-alabaster">2026.3</span>
+            </div>
+            <button
+              type="button"
+              onclick="openPassModal('Participant', 'Robowars')"
+              class="px-5 py-2.5 rounded-xl bg-crimson/90 hover:bg-crimson text-white font-mono font-semibold text-xs tracking-widest uppercase transition-colors"
+            >
+              Register Bot Team
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: COMPETITIONS EXPLORER (FILTERABLE & SEARCHABLE)
+       ========================================================================= -->
+  <section id="competitions" class="relative py-20 sm:py-28 border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs tracking-[0.24em] text-gold uppercase mb-3">03 // ARENA OF INTELLECT</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-alabaster">
+            30th Edition <span class="font-serif italic font-semibold text-gold-gradient">Competitions</span>
+          </h2>
+        </div>
+        <p class="max-w-lg text-sm text-muted leading-relaxed">
+          Compete against Asia's sharpest student engineers across Agentic AI, autonomous robotics, quantitative trading, and national policy design.
+        </p>
+      </div>
+
+      <!-- Filter Pills + Live Search Bar -->
+      <div class="reveal flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 p-4 rounded-2xl border hairline bg-slateDeep/70">
+        <div id="comp-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Competition Categories">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="comp-search"
+            type="search"
+            placeholder="Search competitions, LLM, Drone..."
+            aria-label="Search competitions"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border hairline text-sm text-alabaster placeholder:text-muted/70 focus:outline-none focus:border-gold transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between mb-5 font-mono text-xs text-muted">
+        <span id="comp-count">SHOWING 12 OF 12 COMPETITIONS</span>
+        <span class="hidden sm:inline">CLICK ANY CARD FOR BRIEF &amp; REGISTRATION</span>
+      </div>
+
+      <!-- Competitions Grid -->
+      <div id="comp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="comp-empty" class="hidden py-16 text-center rounded-2xl border hairline bg-slateDeep/40">
+        <p class="font-mono text-sm text-champagne">No competitions match that query.</p>
+        <button type="button" onclick="resetCompetitionFilters()" class="mt-4 px-4 py-2 rounded-xl border border-gold/40 text-xs font-mono text-gold hover:bg-gold/10 uppercase tracking-widest">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: IIT BOMBAY CERTIFIED WORKSHOPS SHOWCASE
+       ========================================================================= -->
+  <section id="workshops" class="relative py-20 sm:py-28 border-b hairline bg-[#0A0D14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs tracking-[0.24em] text-gold uppercase mb-3">04 // CERTIFIED SKILL LABS</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-alabaster">
+            IIT Bombay <span class="font-serif italic font-semibold text-gold-gradient">Workshops</span>
+          </h2>
+        </div>
+
+        <!-- Promo Code Copy Pill -->
+        <div class="flex flex-wrap items-center gap-3 p-3 rounded-2xl border border-gold/35 bg-gold/10">
+          <div class="pl-2">
+            <div class="font-mono text-[10px] tracking-widest uppercase text-muted">EARLY BIRD CODE</div>
+            <div class="font-mono text-sm font-bold text-champagne tracking-widest">MEGA30</div>
+          </div>
+          <button
+            type="button"
+            onclick="copyTextToClipboard('MEGA30', 'Promo code MEGA30 copied to clipboard!')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold hover:text-champagne hover:border-champagne font-mono text-xs tracking-wider uppercase transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <span>Copy Code</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Universal Workshop Perks Banner -->
+      <div class="reveal mb-10 p-5 rounded-2xl border border-cyanPulse/25 bg-[linear-gradient(90deg,rgba(56,232,255,0.08)_0%,rgba(14,17,23,0.9)_55%,rgba(212,175,106,0.08)_100%)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-cyanPulse/15 border border-cyanPulse/40 flex items-center justify-center text-cyanPulse">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 15l-3.5 2 1-4-3-2.5 4-.3L12 6.5l1.5 3.7 4 .3-3 2.5 1 4z" />
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm sm:text-base font-semibold text-alabaster">Every Workshop Includes an Official IIT Bombay Techfest Certificate</p>
+            <p class="text-xs sm:text-sm text-muted">+ Complimentary All-Access Pass to EDM Night, International Robowars, Exhibitions &amp; Keynote Lectures.</p>
+          </div>
+        </div>
+        <span class="font-mono text-[11px] tracking-widest uppercase text-champagne shrink-0">LIMITED SEATS · HANDS-ON</span>
+      </div>
+
+      <!-- Interactive Track Switcher Tabs -->
+      <div id="workshop-tabs" class="reveal flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Workshop Tracks">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Workshop Pricing Cards -->
+      <div id="workshop-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: 30 YEARS LEGACY TIMELINE + NATIONAL & GLOBAL ZONALS RADAR
+       ========================================================================= -->
+  <section id="legacy" class="relative py-20 sm:py-28 border-b hairline blueprint-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Legacy Header -->
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs tracking-[0.24em] text-gold uppercase mb-3">05 // 1998 — 2026 ARCHIVE</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-alabaster">
+            Thirty Years of <span class="font-serif italic font-semibold text-gold-gradient">Wonder</span>
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-muted uppercase tracking-widest">SELECT AN EDITION NODE TO INSPECT ARCHIVE</p>
+      </div>
+
+      <!-- Interactive Horizontal Scrollable Timeline Strip -->
+      <div class="reveal mb-8">
+        <div class="relative overflow-x-auto no-scrollbar pb-4">
+          <div class="min-w-[780px] relative pt-4">
+            <!-- Continuous Horizontal Axis Hairline -->
+            <div class="absolute left-4 right-4 top-[34px] h-[1px] bg-gradient-to-r from-gold/20 via-gold/60 to-cyanPulse/70"></div>
+            <div id="timeline-nodes" class="relative grid grid-cols-7 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Milestone Archival Editorial Card -->
+        <div id="timeline-detail" class="hairline-card blueprint-brackets rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- National & Global Zonals Radar -->
+      <div class="reveal mt-16 pt-14 border-t hairline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: 2D SVG Coordinate Radar Summary -->
+          <div class="lg:col-span-4 hairline-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[11px] tracking-widest uppercase text-cyanPulse">ZONALS RADAR // 2026</span>
+              <span class="font-mono text-[10px] text-muted">19 HUBS</span>
+            </div>
+            <h3 class="text-2xl font-bold text-alabaster">National &amp; Global Qualifiers</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">
+              Before the grand finals at IIT Bombay, regional qualifiers span 16 Indian metropolitan hubs and 3 international arenas.
+            </p>
+
+            <!-- Pure 2D SVG Concentric Zonal Radar Graphic -->
+            <div class="mt-6 rounded-xl border hairline bg-[#07080B] p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[240px] h-auto" aria-label="2026 Zonal Reach Radar">
+                <circle cx="120" cy="80" r="68" stroke="rgba(212,175,106,0.18)" stroke-width="1" fill="none" />
+                <circle cx="120" cy="80" r="46" stroke="rgba(212,175,106,0.22)" stroke-width="0.9" stroke-dasharray="3 3" fill="none" />
+                <circle cx="120" cy="80" r="24" stroke="rgba(56,232,255,0.3)" stroke-width="0.9" fill="rgba(56,232,255,0.05)" />
+                <line x1="20" y1="80" x2="220" y2="80" stroke="rgba(212,175,106,0.12)" stroke-width="0.8" />
+                <line x1="120" y1="8" x2="120" y2="152" stroke="rgba(212,175,106,0.12)" stroke-width="0.8" />
+                <!-- Hub Nodes -->
+                <circle cx="120" cy="80" r="4" fill="#F4E2B8" />
+                <circle cx="96" cy="54" r="2.5" fill="#38E8FF" />
+                <circle cx="148" cy="60" r="2.5" fill="#38E8FF" />
+                <circle cx="136" cy="112" r="2.5" fill="#38E8FF" />
+                <circle cx="88" cy="100" r="2.5" fill="#D4AF6A" />
+                <circle cx="176" cy="42" r="3" fill="#FF4D6D" />
+                <circle cx="56" cy="48" r="3" fill="#FF4D6D" />
+                <circle cx="182" cy="118" r="3" fill="#FF4D6D" />
+                <!-- Vector Connector Lines -->
+                <path d="M120 80 L96 54 M120 80 L148 60 M120 80 L136 112 M120 80 L176 42 M120 80 L56 48" stroke="rgba(212,175,106,0.28)" stroke-width="0.8" />
+                <text x="128" y="76" fill="#F4E2B8" font-family="JetBrains Mono" font-size="7.5">IITB HQ</text>
+              </svg>
+            </div>
+
+            <div id="zonal-status-readout" class="mt-4 p-3 rounded-xl bg-obsidian border hairline font-mono text-[11px] text-champagne">
+              HQ: IIT Bombay, Powai · Grand Finals 16–18 Dec
+            </div>
+          </div>
+
+          <!-- Right: National & International Cities Grid -->
+          <div class="lg:col-span-8 space-y-6">
+            <!-- National Zonals (16 Cities) -->
+            <div class="hairline-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-gold">INDIA NATIONAL ZONALS (16 CITIES)</span>
+                <span class="font-mono text-[10px] text-muted">AUG – NOV 2026</span>
+              </div>
+              <div id="national-zonals-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- International Zonals (3 Hubs) -->
+            <div class="hairline-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-cyanPulse">INTERNATIONAL ZONALS (3 GLOBAL HUBS)</span>
+                <span class="font-mono text-[10px] text-muted">ROBOWARS &amp; INNOVATION</span>
+              </div>
+              <div id="intl-zonals-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 9: EDITORIAL FOOTER
+       ========================================================================= -->
+  <footer class="relative bg-[#050609] pt-16 sm:pt-24 pb-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top CTA Strip -->
+      <div class="pb-14 border-b hairline flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="font-mono text-xs tracking-[0.22em] text-gold uppercase">16–18 DECEMBER 2026 · POWAI, MUMBAI</p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-alabaster">
+            Claim Your Place in the <span class="font-serif italic text-gold-gradient">30th Edition</span>
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="openPassModal()"
+          class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-gold to-champagne text-obsidian font-mono font-semibold text-xs tracking-[0.16em] uppercase hover:scale-[1.02] transition-transform"
+        >
+          <span>Generate Official TF-ID</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- 4-Column Structured Links -->
+      <div class="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+        <div>
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-4">Quick Navigation</div>
+          <ul class="space-y-2.5 text-muted">
+            <li><a href="#top" class="hover:text-champagne transition-colors">Home</a></li>
+            <li><a href="#exhibitions" class="hover:text-champagne transition-colors">30th Edition Pillars</a></li>
+            <li><a href="#robowars" class="hover:text-champagne transition-colors">International Robowars</a></li>
+            <li><a href="#competitions" class="hover:text-champagne transition-colors">Competitions Explorer</a></li>
+            <li><a href="#workshops" class="hover:text-champagne transition-colors">Certified Workshops</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-4">Programs &amp; Access</div>
+          <ul class="space-y-2.5 text-muted">
+            <li><a href="#ca-program" class="hover:text-champagne transition-colors">College Ambassador Program</a></li>
+            <li><a href="#legacy" class="hover:text-champagne transition-colors">30 Years Legacy Archive</a></li>
+            <li><button type="button" onclick="openPassModal('Visitor', 'Exhibitions & Keynotes')" class="hover:text-champagne transition-colors">Campus Accommodation</button></li>
+            <li><button type="button" onclick="openPassModal()" class="hover:text-champagne transition-colors">Official TF-ID Portal</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-4">Venue &amp; Coordinates</div>
+          <p class="text-muted leading-relaxed">
+            Techfest Office, Student Activity Centre (SAC),<br />
+            IIT Bombay, Powai, Mumbai — 400076,<br />
+            Maharashtra, India.
+          </p>
+          <p class="mt-3 font-mono text-xs text-cyanPulse">19.1334° N, 72.9133° E</p>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-4">Official Desk</div>
+          <ul class="space-y-2.5 text-muted font-mono text-xs">
+            <li>General: <span class="text-alabaster">info@techfest.org</span></li>
+            <li>Media &amp; PR: <span class="text-alabaster">media@techfest.org</span></li>
+            <li>Competitions: <span class="text-alabaster">competitions@techfest.org</span></li>
+          </ul>
+          <div class="mt-5 flex items-center gap-3">
+            <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-lg border hairline flex items-center justify-center text-muted hover:text-champagne hover:border-gold/60 transition-colors font-mono text-xs">IG</a>
+            <a href="#top" aria-label="X Twitter" class="w-9 h-9 rounded-lg border hairline flex items-center justify-center text-muted hover:text-champagne hover:border-gold/60 transition-colors font-mono text-xs">X</a>
+            <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-lg border hairline flex items-center justify-center text-muted hover:text-champagne hover:border-gold/60 transition-colors font-mono text-xs">YT</a>
+            <a href="#top" aria-label="LinkedIn" class="w-9 h-9 rounded-lg border hairline flex items-center justify-center text-muted hover:text-champagne hover:border-gold/60 transition-colors font-mono text-xs">IN</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monumental Oversized 2D Outlined Wordmark -->
+      <div class="py-6 border-t hairline select-none overflow-hidden">
+        <div class="wordmark-outline font-sans font-bold text-center tracking-[0.06em] leading-none text-[13vw] xl:text-[168px] whitespace-nowrap">
+          TECHFEST '26
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 border-t hairline flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-muted">
+        <span>© 2026 TECHFEST, IIT BOMBAY · ALL RIGHTS RESERVED</span>
+        <span>30TH EDITION · AN AETHERIAL RENAISSANCE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       COMPETITION DETAIL SLIDE-OVER DRAWER
+       ========================================================================= -->
+  <div id="comp-drawer" class="fixed inset-0 z-[85] hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="comp-drawer-backdrop" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-slateDeep border-l hairline flex flex-col justify-between overflow-y-auto">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center justify-between pb-5 border-b hairline">
+          <span id="drawer-category" class="font-mono text-[11px] tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-gold/15 border border-gold/35 text-champagne">CATEGORY</span>
+          <button type="button" onclick="closeCompetitionDrawer()" aria-label="Close Competition Details" class="p-2 rounded-xl border hairline text-muted hover:text-alabaster hover:border-gold/50">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <h3 id="drawer-title" class="mt-6 text-2xl sm:text-3xl font-bold text-alabaster">Competition Title</h3>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <span id="drawer-prize" class="font-mono text-lg font-semibold text-champagne">₹1,50,000</span>
+          <span class="text-gold/40">•</span>
+          <span id="drawer-tag" class="font-mono text-xs text-cyanPulse uppercase">NATIONAL FINALS</span>
+        </div>
+
+        <p id="drawer-desc" class="mt-5 text-sm text-muted leading-relaxed"></p>
+
+        <!-- Structured Detail Metadata -->
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+            <div class="font-mono text-[10px] text-muted uppercase">Format</div>
+            <div id="drawer-format" class="mt-1 font-mono text-xs text-alabaster">Online + IITB Finals</div>
+          </div>
+          <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+            <div class="font-mono text-[10px] text-muted uppercase">Venue</div>
+            <div id="drawer-venue" class="mt-1 font-mono text-xs text-alabaster">Lecture Hall Complex</div>
+          </div>
+          <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+            <div class="font-mono text-[10px] text-muted uppercase">Team Size</div>
+            <div id="drawer-team" class="mt-1 font-mono text-xs text-alabaster">1–4 Members</div>
+          </div>
+          <div class="p-3.5 rounded-xl border hairline bg-obsidian/70">
+            <div class="font-mono text-[10px] text-muted uppercase">Registration</div>
+            <div class="mt-1 font-mono text-xs text-cyanPulse">Free with TF-ID</div>
+          </div>
+        </div>
+
+        <!-- Rounds Checklist -->
+        <div class="mt-6 p-4 rounded-xl border hairline bg-obsidian/50">
+          <div class="font-mono text-[10px] tracking-widest text-gold uppercase mb-2.5">EVALUATION STRUCTURE</div>
+          <ul id="drawer-rounds" class="space-y-2 text-xs text-muted font-mono"></ul>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 border-t hairline bg-obsidian/80 flex flex-col sm:flex-row items-center gap-3">
+        <button
+          id="drawer-register-btn"
+          type="button"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-champagne text-obsidian font-mono font-semibold text-xs tracking-[0.16em] uppercase hover:scale-[1.01] transition-transform"
+        >
+          Register with TF-ID
+        </button>
+        <button
+          type="button"
+          onclick="closeCompetitionDrawer()"
+          class="w-full sm:w-auto px-5 py-3.5 rounded-xl border hairline text-muted hover:text-alabaster font-mono text-xs tracking-widest uppercase"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE "GENERATE YOUR OFFICIAL TF-ID PASS" MODAL
+       ========================================================================= -->
+  <div id="pass-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pass-modal-title">
+    <div id="pass-modal-backdrop" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
+
+    <div class="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-gold/35 bg-slateDeep shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+      <!-- Modal Header -->
+      <div class="px-6 sm:px-8 py-5 border-b hairline flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.24em] text-gold uppercase">OFFICIAL ACCESS CREDENTIAL</p>
+          <h3 id="pass-modal-title" class="text-xl sm:text-2xl font-bold text-alabaster">
+            Generate Your <span class="font-serif italic text-gold-gradient">TF-ID Pass</span>
+          </h3>
+        </div>
+        <button type="button" onclick="closePassModal()" aria-label="Close Pass Modal" class="p-2.5 rounded-xl border hairline text-muted hover:text-alabaster hover:border-gold/60 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Two-Column Content -->
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Credentials Input Form -->
+        <form id="pass-form" class="lg:col-span-5 space-y-4" onsubmit="event.preventDefault(); downloadPassPNG();">
+          <div>
+            <label for="tf-name" class="block font-mono text-[10px] tracking-widest uppercase text-muted mb-1.5">Full Name</label>
+            <input id="tf-name" type="text" maxlength="32" value="Aarav Deshmukh" placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-alabaster focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <label for="tf-college" class="block font-mono text-[10px] tracking-widest uppercase text-muted mb-1.5">College / Institution</label>
+            <input id="tf-college" type="text" maxlength="40" value="IIT Bombay, Powai" placeholder="College or Organization" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-alabaster focus:outline-none focus:border-gold" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="tf-role" class="block font-mono text-[10px] tracking-widest uppercase text-muted mb-1.5">Role</label>
+              <select id="tf-role" class="w-full px-3 py-3 rounded-xl bg-obsidian border hairline text-sm text-alabaster focus:outline-none focus:border-gold">
+                <option value="Participant">Participant</option>
+                <option value="Workshop">Workshop</option>
+                <option value="CA">CA</option>
+                <option value="Visitor">Visitor</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tf-track" class="block font-mono text-[10px] tracking-widest uppercase text-muted mb-1.5">Primary Track</label>
+              <select id="tf-track" class="w-full px-3 py-3 rounded-xl bg-obsidian border hairline text-sm text-alabaster focus:outline-none focus:border-gold">
+                <option value="AI & Agents">AI &amp; Agents</option>
+                <option value="Robowars">Robowars</option>
+                <option value="Robotics & Aero">Robotics &amp; Aero</option>
+                <option value="FinTech & Trade">FinTech &amp; Trade</option>
+                <option value="Workshops">Workshops</option>
+                <option value="Exhibitions & Keynotes">Exhibitions &amp; Keynotes</option>
+                <option value="Campus Ambassador">Campus Ambassador</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2.5">
+            <button type="button" onclick="regenerateTFID()" class="px-4 py-3 rounded-xl border hairline bg-obsidian text-xs font-mono text-muted hover:text-champagne hover:border-gold/50 transition-colors uppercase tracking-wider">
+              New ID
+            </button>
+            <button type="button" onclick="copyCurrentTFID()" class="px-4 py-3 rounded-xl border hairline bg-obsidian text-xs font-mono text-cyanPulse hover:border-cyanPulse transition-colors uppercase tracking-wider">
+              Copy ID
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-gold via-champagne to-gold text-obsidian font-mono font-semibold text-xs tracking-[0.16em] uppercase shadow-[0_0_24px_rgba(212,175,106,0.25)] hover:shadow-[0_0_36px_rgba(212,175,106,0.45)] transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v12M7 11l5 5 5-5M5 20h14" />
+            </svg>
+            <span>Download Pass (PNG)</span>
+          </button>
+          <p class="font-mono text-[10px] text-muted text-center">Exports a high-resolution 1200×720 2D credential via HTML5 Canvas.</p>
+        </form>
+
+        <!-- Right Column: Live 2D Geometric Digital Pass Preview -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div id="live-pass-card" class="pass-sheen w-full rounded-2xl border border-gold/55 bg-[#080A0F] p-6 sm:p-7 relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <!-- Pure 2D Astrolabe Watermark Inside Pass -->
+            <svg class="absolute -right-14 -bottom-16 w-64 h-64 opacity-20 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle cx="100" cy="100" r="88" stroke="#D4AF6A" stroke-width="1" stroke-dasharray="4 4" />
+              <circle cx="100" cy="100" r="62" stroke="#D4AF6A" stroke-width="0.9" />
+              <rect x="44" y="44" width="112" height="112" stroke="#38E8FF" stroke-width="0.7" />
+              <line x1="12" y1="100" x2="188" y2="100" stroke="#D4AF6A" stroke-width="0.7" />
+              <line x1="100" y1="12" x2="100" y2="188" stroke="#D4AF6A" stroke-width="0.7" />
+            </svg>
+
+            <!-- Top Row -->
+            <div class="relative z-10 flex items-start justify-between gap-4 pb-5 border-b border-gold/25">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-sans font-bold tracking-[0.18em] text-sm text-alabaster">TECHFEST IIT BOMBAY</span>
+                  <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-gold/20 text-champagne border border-gold/40">XXX</span>
+                </div>
+                <p class="font-serif italic text-base text-gold-gradient mt-0.5">An Aetherial Renaissance</p>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-[9px] tracking-widest text-muted uppercase">OFFICIAL ID</div>
+                <div id="pass-id-display" class="text-sm sm:text-base font-bold text-cyanPulse tracking-wider">TF-26-4819</div>
+              </div>
+            </div>
+
+            <!-- Middle Attendee Details -->
+            <div class="relative z-10 py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-8">
+                <div class="font-mono text-[9px] tracking-[0.22em] text-muted uppercase">CREDENTIAL HOLDER</div>
+                <div id="pass-name-display" class="mt-1 text-2xl sm:text-3xl font-bold text-alabaster truncate">Aarav Deshmukh</div>
+                <div id="pass-college-display" class="mt-1 font-mono text-xs text-champagne/90 truncate">IIT Bombay, Powai</div>
+              </div>
+              <div class="sm:col-span-4 sm:text-right">
+                <span id="pass-role-display" class="inline-block px-3 py-1 rounded-full border border-gold/45 bg-gold/15 font-mono text-[11px] font-semibold tracking-widest uppercase text-champagne">
+                  PARTICIPANT
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Metadata + Dynamic Crisp 2D SVG Barcode -->
+            <div class="relative z-10 pt-5 border-t border-gold/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="space-y-1 font-mono text-[10px]">
+                <div><span class="text-muted">TRACK:</span> <span id="pass-track-display" class="text-alabaster uppercase">AI &amp; AGENTS</span></div>
+                <div><span class="text-muted">DATES:</span> <span class="text-alabaster">16–18 DEC 2026 · POWAI</span></div>
+                <div><span class="text-muted">GATE:</span> <span class="text-cyanPulse">ALL-ACCESS VERIFIED</span></div>
+              </div>
+
+              <!-- Crisp Dynamic 2D SVG Barcode -->
+              <div class="flex flex-col sm:items-end">
+                <svg id="pass-barcode-svg" class="h-10 w-40" viewBox="0 0 160 40" fill="none" aria-label="TF-ID Barcode"></svg>
+                <span id="pass-barcode-caption" class="font-mono text-[9px] tracking-[0.28em] text-muted mt-1">TF-26-4819</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 w-full flex items-center justify-between font-mono text-[10px] text-muted px-1">
+            <span>HOVER PASS FOR METALLIC SHEEN</span>
+            <span class="text-gold">100% 2D VECTOR &amp; CANVAS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT (PURE VANILLA JS, ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= -->
+  <script>
+    'use strict';
+
+    /* -------------------------------------------------------------------------
+       1. AUTHENTIC TECHFEST 30TH EDITION DATA STORE
+       ------------------------------------------------------------------------- */
+    const ROBOWARS_CLASSES = [
+      {
+        id: '1.5kg',
+        label: '1.5 KG',
+        badge: 'BEETLEWEIGHT',
+        title: '1.5 KG Beetleweight',
+        code: 'SCHEMATIC // TF-RW-015-BEETLE',
+        desc: 'Hyper-agile micro-combatants engineered for razor-fast pit engagements. High-RPM brushless drum spinners and titanium micro-wedges clash in rapid-fire eliminations.',
+        duration: '2 MIN BOUT',
+        speed: '240 KM/H',
+        floor: '6MM HARDENED STEEL',
+        prize: '₹75,000',
+        dimensions: 'MAX FOOTPRINT: 350 × 350 MM',
+        shield: 'ARENA SHIELD: 10MM POLYCARBONATE',
+        weapons: ['Brushless Drum Spinner', 'Micro Titanium Wedge', 'Vertical Eggbeater'],
+        schematicType: 'beetle'
+      },
+      {
+        id: '8kg',
+        label: '8 KG',
+        badge: 'FEATHERWEIGHT',
+        title: '8 KG Featherweight',
+        code: 'SCHEMATIC // TF-RW-080-FEATHER',
+        desc: 'The sweet spot of student engineering innovation. Balanced kinetic weaponry, CNC-milled billet chassis, and aggressive horizontal bar spinners dominate this bracket.',
+        duration: '3 MIN BOUT',
+        speed: '310 KM/H',
+        floor: '8MM HARDOX PLATE',
+        prize: '₹1,25,000',
+        dimensions: 'MAX FOOTPRINT: 600 × 600 MM',
+        shield: 'ARENA SHIELD: 12MM POLYCARBONATE',
+        weapons: ['Horizontal Bar Spinner', 'Pneumatic Flipper', '4WD Ramming Wedge'],
+        schematicType: 'feather'
+      },
+      {
+        id: '15kg',
+        label: '15 KG',
+        badge: 'LIGHTWEIGHT',
+        title: '15 KG Lightweight',
+        code: 'SCHEMATIC // TF-RW-150-LIGHT',
+        desc: 'India’s most fiercely contested national & zonal qualifier division. Expect asymmetric vertical discs capable of launching rivals two meters across the OAT arena.',
+        duration: '3 MIN BOUT',
+        speed: '350 KM/H',
+        floor: '10MM AR400 STEEL',
+        prize: '₹1,75,000',
+        dimensions: 'MAX FOOTPRINT: 750 × 750 MM',
+        shield: 'ARENA SHIELD: 14MM POLYCARBONATE',
+        weapons: ['Vertical Disc Spinner', 'Articulated Lifter', 'Under-Cutter Blade'],
+        schematicType: 'light'
+      },
+      {
+        id: '30kg',
+        label: '30 KG',
+        badge: 'MIDDLEWEIGHT',
+        title: '30 KG Middleweight',
+        code: 'SCHEMATIC // TF-RW-300-MIDDLE',
+        desc: 'Heavy kinetic impact meets hydraulic precision. Built with shock-mounted electronics and high-torque brushless drivetrains designed to endure catastrophic collisions.',
+        duration: '3 MIN BOUT',
+        speed: '380 KM/H',
+        floor: '12MM AR400 STEEL',
+        prize: '₹2,25,000',
+        dimensions: 'MAX FOOTPRINT: 950 × 950 MM',
+        shield: 'ARENA SHIELD: 16MM POLYCARBONATE',
+        weapons: ['Hydraulic Crusher', 'Full-Pressure Flipper', 'Dual-Tooth Drum'],
+        schematicType: 'middle'
+      },
+      {
+        id: '60kg',
+        label: '60 KG',
+        badge: 'HEAVYWEIGHT TITAN',
+        title: '60 KG Heavyweight',
+        code: 'SCHEMATIC // TF-RW-600-TITAN',
+        desc: 'The marquee spectacle of Techfest IIT Bombay. International titans from India, Mexico, Tunisia, and Bangladesh unleash industrial-grade weaponry under floodlights at the OAT.',
+        duration: '3 MIN BOUT',
+        speed: '400 KM/H',
+        floor: '12MM AR400 STEEL',
+        prize: '₹4,00,000',
+        dimensions: 'MAX FOOTPRINT: 1200 × 1200 MM',
+        shield: 'ARENA SHIELD: 16MM DUAL-LAYER POLY',
+        weapons: ['25KG Kinetic Spinner', 'Shell Full-Body Spinner', 'CO2 High-Impulse Flipper'],
+        schematicType: 'heavy'
+      }
+    ];
+
+    const COMPETITIONS = [
+      {
+        id: 'wrecking-ball',
+        title: 'The Wrecking Ball Challenge',
+        prize: '₹3,50,000',
+        category: 'Robotics & Aero',
+        tag: 'FLAGSHIP MECHANICS',
+        format: 'Design + Live Arena',
+        venue: 'Convocation Grounds, IITB',
+        team: '2–5 Members',
+        desc: 'Architect a high-precision kinetic pendulum & structural demolition rig capable of controlled energy transfer across progressive multi-tier targets.',
+        rounds: ['Stage 1: CAD Blueprint & Kinetic Simulation', 'Stage 2: Safety & Torque Inspection', 'Stage 3: Live Multi-Zone Arena Finals']
+      },
+      {
+        id: 'truefoundry-forge',
+        title: 'TrueFoundry Forge-a-thon',
+        prize: '₹3,00,000',
+        category: 'AI & Agents',
+        tag: 'MLOPS & LLM INFRA',
+        format: 'Online Sprint + IITB Demo',
+        venue: 'Lecture Hall Complex (LHC)',
+        team: '1–4 Members',
+        desc: 'Deploy production-grade multi-agent LLM pipelines with low-latency routing, real-time observability, and resilient inference orchestration.',
+        rounds: ['Stage 1: Architecture Proposal & Prototype', 'Stage 2: 24-Hour On-Campus Forge Sprint', 'Stage 3: Live Benchmark Jury Demo']
+      },
+      {
+        id: 'aws-campus-cloud',
+        title: 'AWS Campus to Cloud Hackathon',
+        prize: '₹1,50,000',
+        category: 'AI & Agents',
+        tag: 'CLOUD + GENAI',
+        format: 'Hybrid National Finals',
+        venue: 'VMCC Auditorium, IITB',
+        team: '2–4 Members',
+        desc: 'Build scalable serverless and generative AI applications solving real-world campus, climate, and enterprise challenges on modern cloud architecture.',
+        rounds: ['Stage 1: Ideation & Cloud Diagram', 'Stage 2: Deployed MVP Evaluation', 'Stage 3: Executive Pitch at Techfest']
+      },
+      {
+        id: 'agentx-commerce',
+        title: 'AgentX: Agentic Commerce Challenge',
+        prize: '₹1,50,000',
+        category: 'AI & Agents',
+        tag: 'AUTONOMOUS AGENTS',
+        format: 'Buildathon + Live Jury',
+        venue: 'LHC 101, IIT Bombay',
+        team: '1–4 Members',
+        desc: 'Design autonomous shopping, negotiation, and supply-chain commerce agents that reason across catalogues, verify trust, and execute seamless transactions.',
+        rounds: ['Stage 1: Agent Workflow Submission', 'Stage 2: Adversarial Sandbox Evaluation', 'Stage 3: Live Commerce Simulation Finals']
+      },
+      {
+        id: 'ayushtech-innovate',
+        title: 'AyushTech Innovate (AyurParam LLM)',
+        prize: '₹1,50,000',
+        category: 'AI & Agents',
+        tag: 'DOMAIN LLM',
+        format: 'Research + Prototype',
+        venue: 'SOM Seminar Hall, IITB',
+        team: '1–4 Members',
+        desc: 'Fine-tune and build verifiable clinical & wellness intelligence tools powered by AyurParam domain LLMs, bridging classical Ayurveda with modern AI evaluation.',
+        rounds: ['Stage 1: Dataset & Prompt Strategy', 'Stage 2: Hallucination & Accuracy Audit', 'Stage 3: Domain Expert Panel Showcase']
+      },
+      {
+        id: 'agentic-bfsi',
+        title: 'Agentic AI in BFSI Hackathon',
+        prize: '₹1,00,000',
+        category: 'AI & Agents',
+        tag: 'FINTECH AI',
+        format: 'Online + Campus Pitch',
+        venue: 'VMCC Hall 2, IITB',
+        team: '2–4 Members',
+        desc: 'Engineer auditable multi-agent workflows for fraud telemetry, automated underwriting, and regulatory compliance in next-generation banking systems.',
+        rounds: ['Stage 1: Risk Model & Guardrails Brief', 'Stage 2: Synthetic Transaction Stress Test', 'Stage 3: BFSI Leadership Jury Finals']
+      },
+      {
+        id: 'aeromodelling',
+        title: 'National Aeromodelling Challenge',
+        prize: '₹1,00,000',
+        category: 'Robotics & Aero',
+        tag: 'RC FLIGHT',
+        format: 'Zonals + IITB Airstrip',
+        venue: 'Gymkhana Grounds, IITB',
+        team: '2–5 Members',
+        desc: 'Fabricate custom fixed-wing RC aircraft optimized for payload lift ratio, tight pylon agility, and pinpoint short-runway touchdowns.',
+        rounds: ['Stage 1: Aerodynamic Design Report', 'Stage 2: Static Thrust & Airframe Check', 'Stage 3: Payload Drop & Flight Trials']
+      },
+      {
+        id: 'drone-soccer',
+        title: 'Drone Soccer',
+        prize: '₹80,000',
+        category: 'Robotics & Aero',
+        tag: 'AERIAL ARENA',
+        format: 'Knockout League',
+        venue: 'Indoor Aerial Cage, IITB',
+        team: '3–5 Members',
+        desc: 'High-speed caged aerial teamwork! Pilot armored spherical quadcopters in intense 3v3 matches to breach defenders and score through elevated hoops.',
+        rounds: ['Stage 1: Frame Safety & Radio Pairing', 'Stage 2: Round-Robin Aerial Matches', 'Stage 3: Championship Knockouts']
+      },
+      {
+        id: 'robosoccer',
+        title: 'RoboSoccer',
+        prize: '₹80,000',
+        category: 'Robotics & Aero',
+        tag: 'MECHATRONICS',
+        format: 'Zonals + Finals',
+        venue: 'SAC Arena, IITB',
+        team: '2–4 Members',
+        desc: 'Build agile high-torque bots with precision kicking actuators and ball-dribbling geometries to outmaneuver opponents on a turf arena.',
+        rounds: ['Stage 1: Zonal Qualifiers Across India', 'Stage 2: Dimension & Voltage Inspection', 'Stage 3: Grand Knockout Tournament']
+      },
+      {
+        id: 'trade-rush',
+        title: 'Trade Rush & Algo Trading Challenge',
+        prize: '₹50,000',
+        category: 'FinTech & Trade',
+        tag: 'QUANT & MARKETS',
+        format: 'Simulated Exchange',
+        venue: 'LHC 202, IIT Bombay',
+        team: '1–3 Members',
+        desc: 'Write low-latency systematic strategies and react to live macroeconomic shocks across multi-asset order books with Sharpe-ratio scoring.',
+        rounds: ['Stage 1: Historical Backtest Qualifier', 'Stage 2: Live Market Microstructure Round', 'Stage 3: Quant Risk Defense']
+      },
+      {
+        id: 'zerocode',
+        title: 'ZeroCode (Live AI Prompting Sprint)',
+        prize: 'City Zonals + Finals',
+        category: 'AI & Agents',
+        tag: 'NO-CODE SPEEDRUN',
+        format: '16 City Zonals + IITB',
+        venue: 'PC Saxena Auditorium',
+        team: '1–2 Members',
+        desc: 'Ship full-stack interactive products from scratch in under 90 minutes using pure AI orchestration, sharp system prompts, and rapid product intuition.',
+        rounds: ['Stage 1: Regional City Zonal Sprints', 'Stage 2: Mystery Problem Statement Reveal', 'Stage 3: Live Stage Ship-Off']
+      },
+      {
+        id: 'innovatex-ideates',
+        title: 'InnovateX & India @71/100 Ideates',
+        prize: 'National Innovation',
+        category: 'Social & Policy',
+        tag: 'DEEP IMPACT',
+        format: 'National Fellowship Track',
+        venue: 'Convocation Annex, IITB',
+        team: '1–4 Members',
+        desc: 'Craft scalable technological and civic policy blueprints addressing sustainable urban infrastructure, rural health access, and India’s centenary roadmap.',
+        rounds: ['Stage 1: Whitepaper & Feasibility Dossier', 'Stage 2: Mentorship Refinement', 'Stage 3: National Policy & VC Showcase']
+      }
+    ];
+
+    const WORKSHOPS_BY_TRACK = {
+      'AI & Data': [
+        {
+          title: 'Agentic AI & Multi-Agent Systems',
+          subtitle: 'LangGraph, Tool Calling, RAG & Guardrails',
+          basePrice: '₹3,499',
+          price: '₹2,199',
+          duration: '2 Days · 14 Hrs',
+          level: 'Intermediate',
+          seats: 'Filling Fast'
+        },
+        {
+          title: 'Generative AI & LLM Fine-Tuning',
+          subtitle: 'LoRA, Quantization & Local Deployment',
+          basePrice: '₹3,299',
+          price: '₹1,999',
+          duration: '2 Days · 14 Hrs',
+          level: 'Beginner–Int.',
+          seats: 'Open'
+        },
+        {
+          title: 'Applied Data Science & ML Systems',
+          subtitle: 'End-to-End Predictive Pipelines & MLOps',
+          basePrice: '₹2,799',
+          price: '₹1,699',
+          duration: '2 Days · 12 Hrs',
+          level: 'All Levels',
+          seats: 'Open'
+        }
+      ],
+      'Tech & Cybersec': [
+        {
+          title: 'Ethical Hacking & Offensive Cybersec',
+          subtitle: 'Pentesting, Network Exploitation & CTF Lab',
+          basePrice: '₹2,999',
+          price: '₹1,799',
+          duration: '2 Days · 14 Hrs',
+          level: 'Beginner–Int.',
+          seats: 'Filling Fast'
+        },
+        {
+          title: 'Cloud Native & Kubernetes Engineering',
+          subtitle: 'Containers, CI/CD & Production Resilience',
+          basePrice: '₹3,199',
+          price: '₹1,899',
+          duration: '2 Days · 12 Hrs',
+          level: 'Intermediate',
+          seats: 'Open'
+        },
+        {
+          title: 'Full-Stack Web Systems & TypeScript',
+          subtitle: 'High-Speed APIs, Realtime & Modern UI',
+          basePrice: '₹2,499',
+          price: '₹1,499',
+          duration: '2 Days · 12 Hrs',
+          level: 'All Levels',
+          seats: 'Open'
+        }
+      ],
+      'Engineering & Robotics': [
+        {
+          title: 'Autonomous Robotics & ROS 2 Lab',
+          subtitle: 'SLAM Navigation, Lidar & Kinematics',
+          basePrice: '₹3,999',
+          price: '₹2,499',
+          duration: '2 Days · Hardware Kit',
+          level: 'Hands-On',
+          seats: 'Limited'
+        },
+        {
+          title: 'Quadcopter & Autonomous Drone Design',
+          subtitle: 'Flight Controllers, PID Tuning & Telemetry',
+          basePrice: '₹3,799',
+          price: '₹2,299',
+          duration: '2 Days · Flight Lab',
+          level: 'Hands-On',
+          seats: 'Filling Fast'
+        },
+        {
+          title: 'EV Powertrain & Embedded Systems',
+          subtitle: 'BMS Architecture, Motor Control & CAN Bus',
+          basePrice: '₹3,299',
+          price: '₹1,999',
+          duration: '2 Days · 14 Hrs',
+          level: 'Intermediate',
+          seats: 'Open'
+        }
+      ],
+      'Business & Finance': [
+        {
+          title: 'Quantitative Finance & Algo Trading',
+          subtitle: 'Derivatives, Backtesting & Risk Telemetry',
+          basePrice: '₹2,999',
+          price: '₹1,799',
+          duration: '2 Days · 12 Hrs',
+          level: 'All Levels',
+          seats: 'Filling Fast'
+        },
+        {
+          title: 'Product Management & AI Strategy',
+          subtitle: 'Zero-to-One Roadmaps, Metrics & Growth',
+          basePrice: '₹2,599',
+          price: '₹1,599',
+          duration: '2 Days · 12 Hrs',
+          level: 'All Levels',
+          seats: 'Open'
+        },
+        {
+          title: 'Venture Capital & Startup Valuation',
+          subtitle: 'Term Sheets, Cap Tables & Pitch Craft',
+          basePrice: '₹2,499',
+          price: '₹1,499',
+          duration: '2 Days · 10 Hrs',
+          level: 'All Levels',
+          seats: 'Open'
+        }
+      ],
+      'Value Combos': [
+        {
+          title: 'Dual-Track Mastery Combo (Any 2)',
+          subtitle: '2 IITB Certified Workshops + VIP Fest Entry',
+          basePrice: '₹5,999',
+          price: '₹3,499',
+          duration: '3 Days · Dual Certs',
+          level: 'Best Value',
+          seats: 'Popular'
+        },
+        {
+          title: 'Workshop + 4D/4N Campus Stay Pass',
+          subtitle: '1 Certified Workshop + IITB Accommodation',
+          basePrice: '₹7,499',
+          price: '₹5,499',
+          duration: '15–19 Dec Complete',
+          level: 'All-Inclusive',
+          seats: 'Filling Fast'
+        },
+        {
+          title: '30th Edition Ultimate Renaissance Bundle',
+          subtitle: '2 Workshops + 4D/4N Stay + Official Merch',
+          basePrice: '₹9,999',
+          price: '₹6,999',
+          duration: 'Full Festival Pass',
+          level: 'Collector Tier',
+          seats: 'Limited'
+        }
+      ]
+    };
+
+    const LEGACY_MILESTONES = [
+      {
+        year: '1998',
+        edition: '1st Edition',
+        theme: 'The Genesis of Inquiry',
+        highlight: 'Founded by IIT Bombay students with a singular vision: create an open national platform celebrating pure science, hands-on hardware, and engineering imagination.',
+        stat: '1,200 Pioneers'
+      },
+      {
+        year: '2005',
+        edition: '8th Edition',
+        theme: 'Going International',
+        highlight: 'Expanded beyond borders with global robotics exhibitions, international student contingents, and pioneering technical lecture series.',
+        stat: '35,000+ Footfall'
+      },
+      {
+        year: '2011',
+        edition: '14th Edition',
+        theme: 'Global Keynote Era',
+        highlight: 'Hosted Nobel Laureates, aerospace icons, and UNESCO patronage milestones—cementing Techfest as Asia’s largest science & technology festival.',
+        stat: '90,000+ Footfall'
+      },
+      {
+        year: '2015',
+        edition: '18th Edition',
+        theme: 'International Robowars Surge',
+        highlight: 'Elevated combat robotics to stadium scale with custom armored arenas, international heavyweight challengers, and nationwide zonal qualifiers.',
+        stat: '1,45,000+ Footfall'
+      },
+      {
+        year: '2019',
+        edition: '23rd Edition',
+        theme: 'Da Vincian Spectacle',
+        highlight: 'Showcased Sophia the Humanoid, global defence exhibitions, and record-breaking student participation from over 2,000 institutions.',
+        stat: '1,75,000+ Footfall'
+      },
+      {
+        year: '2025',
+        edition: '29th Edition',
+        theme: 'A Simulated Paradigm',
+        highlight: 'Explored synthetic intelligence, quantum simulation, and autonomous robotics—setting the stage for Techfest’s landmark third decade.',
+        stat: '1,80,000+ Footfall'
+      },
+      {
+        year: '2026',
+        edition: '30th Edition',
+        theme: 'An Aetherial Renaissance',
+        highlight: 'Thirty years of relentless curiosity. Uniting Agentic AI, International Robowars, Proto Holograms, and 300+ events on 16–18 December at IIT Bombay.',
+        stat: 'XXX Milestone'
+      }
+    ];
+
+    const NATIONAL_ZONALS = [
+      'Mumbai', 'Pune', 'Delhi', 'Bangalore',
+      'Hyderabad', 'Chennai', 'Kolkata', 'Jaipur',
+      'Kochi', 'Chandigarh', 'Patna', 'Nagpur',
+      'Bhopal', 'Gandhinagar', 'Kanpur', 'Hamirpur'
+    ];
+
+    const INTL_ZONALS = [
+      { city: 'Dhaka', country: 'Bangladesh', focus: 'Robowars & Aero Qualifiers' },
+      { city: 'Mexico City', country: 'Mexico', focus: 'Combat Robotics LATAM Hub' },
+      { city: 'Tunis', country: 'Tunisia', focus: 'MENA Robotics & AI Qualifier' }
+    ];
+
+    /* -------------------------------------------------------------------------
+       2. GLOBAL UI STATE
+       ------------------------------------------------------------------------- */
+    let activeRoboClassId = '60kg';
+    let activeCompCategory = 'All';
+    let activeCompSearch = '';
+    let activeWorkshopTrack = 'AI & Data';
+    let activeTimelineIndex = LEGACY_MILESTONES.length - 1; // Default to 2026 (30th Edition)
+    let currentTFID = 'TF-26-4819';
+
+    /* -------------------------------------------------------------------------
+       3. INTERACTIVE 2D HTML5 CANVAS HERO CONSTELLATION & ASTROLABE
+       Strict 2D Math: Soft cursor responsiveness, 60fps, DPR-scaled
+       ------------------------------------------------------------------------- */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(72, Math.max(30, Math.floor((width * height) / 17000)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.34,
+          r: i % 5 === 0 ? 2.1 : 1.3,
+          accent: i % 6 === 0 ? '#38E8FF' : '#D4AF6A'
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = mouse.y >= 0 && mouse.y <= height;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      resize();
+
+      let tick = 0;
+      function draw() {
+        tick += 0.003;
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle 2D Coordinate Hairline Axes
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.045)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(width * 0.5, 0);
+        ctx.lineTo(width * 0.5, height);
+        ctx.moveTo(0, height * 0.46);
+        ctx.lineTo(width, height * 0.46);
+        ctx.stroke();
+
+        // Update & Render Nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Gentle 2D Cursor Attraction
+          if (mouse.active) {
+            const dx = mouse.x - n.x;
+            const dy = mouse.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 170 && dist > 1) {
+              n.x += (dx / dist) * 0.25;
+              n.y += (dy / dist) * 0.25;
+
+              ctx.strokeStyle = `rgba(56, 232, 255, ${(1 - dist / 170) * 0.28})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+
+          // Node-to-Node Circuit Constellation Links
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 135) {
+              ctx.strokeStyle = `rgba(212, 175, 106, ${(1 - dist / 135) * 0.16})`;
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw Node Point
+          ctx.fillStyle = n.accent;
+          ctx.globalAlpha = 0.7;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Subtle Orbiting 2D Telemetry Arcs
+        const cx = width * 0.5;
+        const cy = height * 0.46;
+        const r = Math.min(width, height) * 0.42;
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, tick, tick + 0.85);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(56, 232, 255, 0.14)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.86, -tick * 1.2, -tick * 1.2 + 0.65);
+        ctx.stroke();
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* -------------------------------------------------------------------------
+       4. LIVE COUNTDOWN TO 16 DECEMBER 2026 (IST)
+       ------------------------------------------------------------------------- */
+    function initCountdown() {
+      const targetTime = new Date('2026-12-16T09:00:00+05:30').getTime();
+      const el = document.getElementById('live-countdown');
+      if (!el) return;
+
+      function update() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          el.textContent = 'FESTIVAL LIVE · IIT BOMBAY';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        const pad = (n) => String(n).padStart(2, '0');
+        el.textContent = `${pad(days)}D : ${pad(hours)}H : ${pad(mins)}M : ${pad(secs)}S`;
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* -------------------------------------------------------------------------
+       5. HERO METRICS ANIMATED COUNT-UP
+       ------------------------------------------------------------------------- */
+    function formatMetric(val, fmt) {
+      if (fmt === 'indian') {
+        return val.toLocaleString('en-IN');
+      }
+      if (fmt === 'comma') {
+        return val.toLocaleString('en-US');
+      }
+      return String(val);
+    }
+
+    function initCountUpMetrics() {
+      const container = document.getElementById('hero-metrics');
+      if (!container) return;
+      let triggered = false;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !triggered) {
+            triggered = true;
+            const els = container.querySelectorAll('.count-up');
+            els.forEach((el) => {
+              const target = Number(el.dataset.target || 0);
+              const fmt = el.dataset.format || 'plain';
+              const duration = 1200;
+              const start = performance.now();
+
+              function step(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = formatMetric(Math.round(target * eased), fmt);
+                if (progress < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      observer.observe(container);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. ROBOWARS INTERACTIVE WEIGHT-CLASS BLUEPRINT RENDERER (PURE 2D SVG)
+       ------------------------------------------------------------------------- */
+    function getRoboBlueprintSVG(type) {
+      const sharedDefs = `
+        <defs>
+          <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F4E2B8" />
+            <stop offset="100%" stop-color="#D4AF6A" />
+          </linearGradient>
+        </defs>
+      `;
+
+      const schematics = {
+        beetle: `
+          <svg viewBox="0 0 420 230" class="w-full max-w-md h-auto" aria-label="1.5 KG Beetleweight 2D Blueprint">
+            ${sharedDefs}
+            <!-- Dimension Guides -->
+            <line x1="70" y1="24" x2="350" y2="24" stroke="rgba(212,175,106,0.35)" stroke-dasharray="3 3" />
+            <text x="210" y="18" text-anchor="middle" fill="#D4AF6A" font-family="JetBrains Mono" font-size="9">350 MM COMPACT SPAN</text>
+            <!-- Compact Wedge Chassis -->
+            <polygon points="110,60 310,60 340,120 310,185 110,185 80,120" fill="rgba(212,175,106,0.06)" stroke="url(#goldStroke)" stroke-width="1.8" />
+            <!-- Wheels -->
+            <rect x="130" y="45" width="52" height="15" rx="3" fill="#121620" stroke="#38E8FF" stroke-width="1.3" />
+            <rect x="130" y="185" width="52" height="15" rx="3" fill="#121620" stroke="#38E8FF" stroke-width="1.3" />
+            <!-- Front High-RPM Drum -->
+            <rect x="312" y="82" width="32" height="80" rx="5" fill="rgba(255,77,109,0.16)" stroke="#FF4D6D" stroke-width="1.8" />
+            <line x1="312" y1="98" x2="344" y2="98" stroke="#FF4D6D" stroke-width="1" />
+            <line x1="312" y1="122" x2="344" y2="122" stroke="#FF4D6D" stroke-width="1" />
+            <line x1="312" y1="146" x2="344" y2="146" stroke="#FF4D6D" stroke-width="1" />
+            <!-- Core LiPo & ESC -->
+            <rect x="155" y="92" width="90" height="60" rx="4" stroke="rgba(56,232,255,0.45)" stroke-dasharray="4 3" fill="rgba(56,232,255,0.05)" />
+            <text x="200" y="125" text-anchor="middle" fill="#38E8FF" font-family="JetBrains Mono" font-size="9">4S LIPO CORE</text>
+            <text x="328" y="212" text-anchor="middle" fill="#FF4D6D" font-family="JetBrains Mono" font-size="8.5">DRUM SPINNER</text>
+          </svg>
+        `,
+        feather: `
+          <svg viewBox="0 0 420 230" class="w-full max-w-md h-auto" aria-label="8 KG Featherweight 2D Blueprint">
+            ${sharedDefs}
+            <line x1="60" y1="22" x2="360" y2="22" stroke="rgba(212,175,106,0.35)" stroke-dasharray="3 3" />
+            <text x="210" y="16" text-anchor="middle" fill="#D4AF6A" font-family="JetBrains Mono" font-size="9">600 MM BILLET CHASSIS</text>
+            <!-- Horizontal Spinning Bar Radius -->
+            <circle cx="300" cy="120" r="78" stroke="rgba(255,77,109,0.45)" stroke-width="1.2" stroke-dasharray="6 4" fill="rgba(255,77,109,0.04)" />
+            <!-- Main Frame -->
+            <rect x="90" y="72" width="185" height="96" rx="8" fill="rgba(212,175,106,0.06)" stroke="url(#goldStroke)" stroke-width="1.8" />
+            <!-- 4WD Tires -->
+            <rect x="106" y="54" width="44" height="18" rx="3" stroke="#38E8FF" fill="#121620" stroke-width="1.2" />
+            <rect x="196" y="54" width="44" height="18" rx="3" stroke="#38E8FF" fill="#121620" stroke-width="1.2" />
+            <rect x="106" y="168" width="44" height="18" rx="3" stroke="#38E8FF" fill="#121620" stroke-width="1.2" />
+            <rect x="196" y="168" width="44" height="18" rx="3" stroke="#38E8FF" fill="#121620" stroke-width="1.2" />
+            <!-- Bar Weapon -->
+            <g style="transform-origin:300px 120px; animation: spinSlow 6s linear infinite;">
+              <rect x="292" y="46" width="16" height="148" rx="4" fill="rgba(255,77,109,0.22)" stroke="#FF4D6D" stroke-width="1.8" />
+              <circle cx="300" cy="120" r="8" fill="#F4E2B8" />
+            </g>
+            <text x="182" y="124" text-anchor="middle" fill="#F4E2B8" font-family="JetBrains Mono" font-size="9">CNC 7075 FRAME</text>
+          </svg>
+        `,
+        light: `
+          <svg viewBox="0 0 420 230" class="w-full max-w-md h-auto" aria-label="15 KG Lightweight 2D Blueprint">
+            ${sharedDefs}
+            <text x="210" y="18" text-anchor="middle" fill="#D4AF6A" font-family="JetBrains Mono" font-size="9">750 MM VERTICAL DISC INTERCEPTOR</text>
+            <!-- Sloped Armored Wedge -->
+            <polygon points="85,68 275,58 340,92 340,152 275,186 85,176" fill="rgba(212,175,106,0.07)" stroke="url(#goldStroke)" stroke-width="1.8" />
+            <!-- Center Vertical Disc Slot -->
+            <rect x="260" y="110" width="94" height="24" rx="4" fill="rgba(255,77,109,0.22)" stroke="#FF4D6D" stroke-width="1.8" />
+            <line x1="270" y1="122" x2="344" y2="122" stroke="#F4E2B8" stroke-width="1.2" stroke-dasharray="6 4" />
+            <!-- Dual Brushless Drive Motors -->
+            <rect x="112" y="84" width="60" height="26" rx="3" stroke="#38E8FF" fill="rgba(56,232,255,0.08)" />
+            <rect x="112" y="134" width="60" height="26" rx="3" stroke="#38E8FF" fill="rgba(56,232,255,0.08)" />
+            <!-- Armored Side Forks -->
+            <polygon points="340,78 378,86 340,98" fill="rgba(244,226,184,0.2)" stroke="#F4E2B8" stroke-width="1.2" />
+            <polygon points="340,146 378,158 340,166" fill="rgba(244,226,184,0.2)" stroke="#F4E2B8" stroke-width="1.2" />
+            <text x="142" y="100" text-anchor="middle" fill="#38E8FF" font-family="JetBrains Mono" font-size="7.5">DRIVE L</text>
+            <text x="142" y="150" text-anchor="middle" fill="#38E8FF" font-family="JetBrains Mono" font-size="7.5">DRIVE R</text>
+            <text x="308" y="206" text-anchor="middle" fill="#FF4D6D" font-family="JetBrains Mono" font-size="8.5">AR500 VERTICAL DISC</text>
+          </svg>
+        `,
+        middle: `
+          <svg viewBox="0 0 420 230" class="w-full max-w-md h-auto" aria-label="30 KG Middleweight 2D Blueprint">
+            ${sharedDefs}
+            <text x="210" y="18" text-anchor="middle" fill="#D4AF6A" font-family="JetBrains Mono" font-size="9">950 MM PNEUMATIC FLIPPER CHASSIS</text>
+            <!-- Trapezoidal Armor -->
+            <polygon points="80,58 310,68 358,120 310,172 80,182" fill="rgba(212,175,106,0.06)" stroke="url(#goldStroke)" stroke-width="1.8" />
+            <!-- Flipper Arm Plate -->
+            <polygon points="155,86 344,104 344,136 155,154" fill="rgba(56,232,255,0.12)" stroke="#38E8FF" stroke-width="1.8" />
+            <!-- CO2 Pressure Cylinder -->
+            <rect x="96" y="96" width="44" height="48" rx="10" fill="rgba(255,77,109,0.16)" stroke="#FF4D6D" stroke-width="1.5" />
+            <text x="118" y="123" text-anchor="middle" fill="#FF4D6D" font-family="JetBrains Mono" font-size="8">CO2</text>
+            <text x="245" y="124" text-anchor="middle" fill="#38E8FF" font-family="JetBrains Mono" font-size="9">1,200 PSI FLIPPER</text>
+            <!-- Rear Heavy Wheels -->
+            <rect x="95" y="42" width="58" height="16" rx="3" stroke="#D4AF6A" fill="#121620" />
+            <rect x="95" y="182" width="58" height="16" rx="3" stroke="#D4AF6A" fill="#121620" />
+          </svg>
+        `,
+        heavy: `
+          <svg viewBox="0 0 420 230" class="w-full max-w-md h-auto" aria-label="60 KG Heavyweight Titan 2D Blueprint">
+            ${sharedDefs}
+            <text x="210" y="16" text-anchor="middle" fill="#F4E2B8" font-family="JetBrains Mono" font-size="9">1200 MM HEAVYWEIGHT TITAN // OAT SPEC</text>
+            <!-- Outer Kinetic Envelope -->
+            <circle cx="210" cy="122" r="88" stroke="rgba(255,77,109,0.42)" stroke-width="1.2" stroke-dasharray="8 4" fill="rgba(255,77,109,0.04)" />
+            <!-- Rotating Full-Body Dual-Tooth Ring -->
+            <g style="transform-origin:210px 122px; animation: spinSlow 10s linear infinite;">
+              <circle cx="210" cy="122" r="72" stroke="url(#goldStroke)" stroke-width="3.2" fill="rgba(212,175,106,0.06)" />
+              <polygon points="210,36 222,52 198,52" fill="#FF4D6D" />
+              <polygon points="210,208 222,192 198,192" fill="#FF4D6D" />
+              <polygon points="124,122 140,110 140,134" fill="#FF4D6D" />
+              <polygon points="296,122 280,110 280,134" fill="#FF4D6D" />
+            </g>
+            <!-- Inner Armored Core -->
+            <polygon points="210,74 252,98 252,146 210,170 168,146 168,98" fill="#0E1117" stroke="#38E8FF" stroke-width="1.6" />
+            <circle cx="210" cy="122" r="14" stroke="#F4E2B8" stroke-width="1.2" fill="rgba(56,232,255,0.14)" />
+            <text x="210" y="125" text-anchor="middle" fill="#F4E2B8" font-family="JetBrains Mono" font-size="8">60KG</text>
+            <!-- Callout Leader Lines -->
+            <line x1="274" y1="68" x2="338" y2="48" stroke="#D4AF6A" stroke-width="0.9" />
+            <text x="342" y="51" fill="#D4AF6A" font-family="JetBrains Mono" font-size="8">AR500 RING</text>
+            <line x1="146" y1="176" x2="72" y2="196" stroke="#38E8FF" stroke-width="0.9" />
+            <text x="22" y="199" fill="#38E8FF" font-family="JetBrains Mono" font-size="8">GYRO CORE</text>
+          </svg>
+        `
+      };
+      return schematics[type] || schematics.heavy;
+    }
+
+    function renderRobowars() {
+      const tabsEl = document.getElementById('robo-tabs');
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = ROBOWARS_CLASSES.map((cls) => {
+        const active = cls.id === activeRoboClassId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectRoboClass('${cls.id}')"
+            class="px-4 py-2.5 rounded-xl font-mono text-xs tracking-widest uppercase transition-all ${
+              active
+                ? 'bg-gradient-to-r from-gold to-champagne text-obsidian font-bold shadow-[0_0_20px_rgba(212,175,106,0.3)]'
+                : 'border hairline bg-slateDeep text-muted hover:text-alabaster hover:border-gold/50'
+            }"
+          >
+            ${cls.label}
+          </button>
+        `;
+      }).join('');
+
+      const selected = ROBOWARS_CLASSES.find((c) => c.id === activeRoboClassId) || ROBOWARS_CLASSES[4];
+      document.getElementById('robo-schematic-code').textContent = selected.code;
+      document.getElementById('robo-arena-badge').textContent = selected.badge;
+      document.getElementById('robo-svg-stage').innerHTML = getRoboBlueprintSVG(selected.schematicType);
+      document.getElementById('robo-dimensions').textContent = selected.dimensions;
+      document.getElementById('robo-shield').textContent = selected.shield;
+      document.getElementById('robo-class-title').textContent = selected.title;
+      document.getElementById('robo-class-desc').textContent = selected.desc;
+      document.getElementById('robo-duration').textContent = selected.duration;
+      document.getElementById('robo-speed').textContent = selected.speed;
+      document.getElementById('robo-floor').textContent = selected.floor;
+      document.getElementById('robo-prize').textContent = selected.prize;
+
+      document.getElementById('robo-weapons').innerHTML = selected.weapons
+        .map((w) => `<span class="px-3 py-1 rounded-lg border hairline bg-obsidian text-xs font-mono text-champagne">${w}</span>`)
+        .join('');
+    }
+
+    function selectRoboClass(id) {
+      activeRoboClassId = id;
+      renderRobowars();
+    }
+
+    /* -------------------------------------------------------------------------
+       7. COMPETITIONS EXPLORER (FILTERABLE, SEARCHABLE + DETAIL DRAWER)
+       ------------------------------------------------------------------------- */
+    const COMP_CATEGORIES = ['All', 'AI & Agents', 'Robotics & Aero', 'FinTech & Trade', 'Social & Policy'];
+
+    function renderCompetitionFilters() {
+      const container = document.getElementById('comp-filters');
+      if (!container) return;
+      container.innerHTML = COMP_CATEGORIES.map((cat) => {
+        const active = cat === activeCompCategory;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="setCompCategory('${cat}')"
+            class="px-3.5 py-2 rounded-xl font-mono text-xs tracking-wider uppercase transition-all ${
+              active
+                ? 'bg-gold/20 border border-gold text-champagne font-semibold'
+                : 'border hairline bg-obsidian/60 text-muted hover:text-alabaster hover:border-gold/40'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCompetitions() {
+      const grid = document.getElementById('comp-grid');
+      const empty = document.getElementById('comp-empty');
+      const countEl = document.getElementById('comp-count');
+      if (!grid) return;
+
+      const query = activeCompSearch.trim().toLowerCase();
+      const filtered = COMPETITIONS.filter((c) => {
+        const matchesCat = activeCompCategory === 'All' || c.category === activeCompCategory;
+        const matchesQuery =
+          !query ||
+          c.title.toLowerCase().includes(query) ||
+          c.category.toLowerCase().includes(query) ||
+          c.tag.toLowerCase().includes(query) ||
+          c.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      countEl.textContent = `SHOWING ${filtered.length} OF ${COMPETITIONS.length} COMPETITIONS`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((c) => {
+          const catColor =
+            c.category === 'AI & Agents'
+              ? 'text-cyanPulse border-cyanPulse/30 bg-cyanPulse/10'
+              : c.category === 'Robotics & Aero'
+              ? 'text-crimson border-crimson/30 bg-crimson/10'
+              : 'text-champagne border-gold/35 bg-gold/10';
+
+          return `
+            <article
+              onclick="openCompetitionDrawer('${c.id}')"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCompetitionDrawer('${c.id}');}"
+              class="hairline-card blueprint-brackets rounded-2xl p-6 flex flex-col justify-between cursor-pointer group hover:-translate-y-1 focus:outline-none focus:border-gold"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full border font-mono text-[10px] tracking-widest uppercase ${catColor}">
+                    ${c.category}
+                  </span>
+                  <span class="font-mono text-[10px] text-muted uppercase">${c.tag}</span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-alabaster group-hover:text-champagne transition-colors leading-snug">
+                  ${c.title}
+                </h3>
+
+                <p class="mt-2.5 text-sm text-muted leading-relaxed line-clamp-3">
+                  ${c.desc}
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t hairline flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono text-[9px] tracking-widest uppercase text-muted">PRIZE / TRACK</div>
+                  <div class="font-mono text-base font-semibold text-champagne">${c.prize}</div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs text-gold group-hover:text-cyanPulse transition-colors uppercase tracking-wider">
+                  <span>Inspect</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function setCompCategory(cat) {
+      activeCompCategory = cat;
+      renderCompetitionFilters();
+      renderCompetitions();
+    }
+
+    function resetCompetitionFilters() {
+      activeCompCategory = 'All';
+      activeCompSearch = '';
+      const searchEl = document.getElementById('comp-search');
+      if (searchEl) searchEl.value = '';
+      renderCompetitionFilters();
+      renderCompetitions();
+    }
+
+    function openCompetitionDrawer(id) {
+      const comp = COMPETITIONS.find((c) => c.id === id);
+      if (!comp) return;
+
+      document.getElementById('drawer-category').textContent = comp.category;
+      document.getElementById('drawer-title').textContent = comp.title;
+      document.getElementById('drawer-prize').textContent = comp.prize;
+      document.getElementById('drawer-tag').textContent = comp.tag;
+      document.getElementById('drawer-desc').textContent = comp.desc;
+      document.getElementById('drawer-format').textContent = comp.format;
+      document.getElementById('drawer-venue').textContent = comp.venue;
+      document.getElementById('drawer-team').textContent = comp.team;
+      document.getElementById('drawer-rounds').innerHTML = comp.rounds
+        .map((r) => `<li class="flex items-start gap-2"><span class="text-gold">›</span><span>${r}</span></li>`)
+        .join('');
+
+      const regBtn = document.getElementById('drawer-register-btn');
+      regBtn.onclick = () => {
+        closeCompetitionDrawer();
+        const mappedTrack =
+          comp.category === 'AI & Agents' || comp.category === 'Robotics & Aero' || comp.category === 'FinTech & Trade'
+            ? comp.category
+            : 'AI & Agents';
+        openPassModal('Participant', mappedTrack);
+      };
+
+      const drawer = document.getElementById('comp-drawer');
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCompetitionDrawer() {
+      const drawer = document.getElementById('comp-drawer');
+      if (drawer) drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* -------------------------------------------------------------------------
+       8. WORKSHOPS INTERACTIVE TRACK SWITCHER
+       ------------------------------------------------------------------------- */
+    function renderWorkshops() {
+      const tabsEl = document.getElementById('workshop-tabs');
+      const gridEl = document.getElementById('workshop-grid');
+      if (!tabsEl || !gridEl) return;
+
+      const tracks = Object.keys(WORKSHOPS_BY_TRACK);
+      tabsEl.innerHTML = tracks
+        .map((track) => {
+          const active = track === activeWorkshopTrack;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              onclick="selectWorkshopTrack('${track}')"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs tracking-wider uppercase transition-all ${
+                active
+                  ? 'bg-gradient-to-r from-gold to-champagne text-obsidian font-bold'
+                  : 'border hairline bg-slateDeep text-muted hover:text-alabaster hover:border-gold/50'
+              }"
+            >
+              ${track}
+            </button>
+          `;
+        })
+        .join('');
+
+      const list = WORKSHOPS_BY_TRACK[activeWorkshopTrack] || [];
+      gridEl.innerHTML = list
+        .map(
+          (w) => `
+          <article class="hairline-card blueprint-brackets rounded-2xl p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-md border border-gold/30 bg-gold/10 text-champagne uppercase">${w.level}</span>
+                <span class="font-mono text-[10px] tracking-widest uppercase ${w.seats === 'Limited' || w.seats === 'Filling Fast' ? 'text-crimson' : 'text-cyanPulse'}">${w.seats}</span>
+              </div>
+              <h3 class="text-xl font-bold text-alabaster group-hover:text-champagne transition-colors">${w.title}</h3>
+              <p class="mt-2 text-sm text-muted">${w.subtitle}</p>
+              <div class="mt-4 font-mono text-[11px] text-muted flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>${w.duration}</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t hairline">
+              <div class="flex items-baseline justify-between mb-4">
+                <div>
+                  <span class="font-mono text-xs text-muted line-through mr-2">${w.basePrice}</span>
+                  <span class="font-mono text-2xl font-bold text-champagne">${w.price}</span>
+                </div>
+                <span class="font-mono text-[10px] text-cyanPulse">+ FREE FEST PASS</span>
+              </div>
+              <button
+                type="button"
+                onclick="openPassModal('Workshop', 'Workshops')"
+                class="w-full py-3 rounded-xl border border-gold/40 bg-gold/10 hover:bg-gold hover:text-obsidian text-champagne font-mono font-semibold text-xs tracking-widest uppercase transition-colors"
+              >
+                Reserve with TF-ID
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function selectWorkshopTrack(track) {
+      activeWorkshopTrack = track;
+      renderWorkshops();
+    }
+
+    /* -------------------------------------------------------------------------
+       9. 30 YEARS LEGACY TIMELINE + ZONALS RADAR
+       ------------------------------------------------------------------------- */
+    function renderTimeline() {
+      const nodesEl = document.getElementById('timeline-nodes');
+      const detailEl = document.getElementById('timeline-detail');
+      if (!nodesEl || !detailEl) return;
+
+      nodesEl.innerHTML = LEGACY_MILESTONES.map((m, idx) => {
+        const active = idx === activeTimelineIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectTimelineNode(${idx})"
+            class="flex flex-col items-center text-center group focus:outline-none"
+          >
+            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
+              active
+                ? 'border-cyanPulse bg-cyanPulse/25 scale-125 shadow-[0_0_16px_rgba(56,232,255,0.6)]'
+                : 'border-gold/50 bg-obsidian group-hover:border-champagne'
+            }">
+              <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-cyanPulse' : 'bg-gold'}"></span>
+            </span>
+            <span class="mt-3 font-mono text-sm font-bold ${active ? 'text-champagne' : 'text-muted group-hover:text-alabaster'}">${m.year}</span>
+            <span class="font-mono text-[10px] tracking-wider uppercase ${active ? 'text-cyanPulse' : 'text-muted/70'}">${m.edition}</span>
+          </button>
+        `;
+      }).join('');
+
+      const item = LEGACY_MILESTONES[activeTimelineIndex];
+      detailEl.innerHTML = `
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-gold/15 border border-gold/40 text-champagne">${item.year}</span>
+            <span class="text-cyanPulse uppercase tracking-widest">${item.edition}</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-alabaster">
+            <span class="font-serif italic text-gold-gradient">${item.theme}</span>
+          </h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">${item.highlight}</p>
+        </div>
+        <div class="shrink-0 px-5 py-4 rounded-2xl border hairline bg-obsidian/80 text-left md:text-right">
+          <div class="font-mono text-[10px] tracking-widest uppercase text-muted">MILESTONE RECORD</div>
+          <div class="mt-1 font-mono text-xl font-bold text-champagne">${item.stat}</div>
+        </div>
+      `;
+    }
+
+    function selectTimelineNode(idx) {
+      activeTimelineIndex = idx;
+      renderTimeline();
+    }
+
+    function renderZonals() {
+      const natGrid = document.getElementById('national-zonals-grid');
+      const intlGrid = document.getElementById('intl-zonals-grid');
+      const readout = document.getElementById('zonal-status-readout');
+
+      if (natGrid) {
+        natGrid.innerHTML = NATIONAL_ZONALS.map(
+          (city, i) => `
+          <button
+            type="button"
+            onclick="selectZonalHub('${city}, India', 'National Zonal Qualifier · ZeroCode, RoboSoccer & Ideates')"
+            class="px-3.5 py-2.5 rounded-xl border hairline bg-obsidian/70 hover:border-gold/60 hover:text-champagne text-left transition-all flex items-center justify-between group"
+          >
+            <span class="font-mono text-xs text-alabaster group-hover:text-champagne">${city}</span>
+            <span class="font-mono text-[9px] text-muted">${String(i + 1).padStart(2, '0')}</span>
+          </button>
+        `
+        ).join('');
+      }
+
+      if (intlGrid) {
+        intlGrid.innerHTML = INTL_ZONALS.map(
+          (z) => `
+          <button
+            type="button"
+            onclick="selectZonalHub('${z.city}, ${z.country}', '${z.focus}')"
+            class="p-4 rounded-xl border border-cyanPulse/25 bg-cyanPulse/5 hover:border-cyanPulse text-left transition-all"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-semibold text-alabaster">${z.city}</span>
+              <span class="w-2 h-2 rounded-full bg-cyanPulse"></span>
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-cyanPulse mt-0.5">${z.country}</div>
+            <div class="text-xs text-muted mt-2">${z.focus}</div>
+          </button>
+        `
+        ).join('');
+      }
+
+      window.selectZonalHub = (hub, desc) => {
+        if (readout) {
+          readout.textContent = `${hub.toUpperCase()} · ${desc}`;
+        }
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       10. INTERACTIVE TF-ID DIGITAL PASS MODAL & 2D CANVAS PNG EXPORTER
+       ------------------------------------------------------------------------- */
+    function generateRandomTFID() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `TF-26-${num}`;
+    }
+
+    function renderBarcodeSVG(codeStr) {
+      const svg = document.getElementById('pass-barcode-svg');
+      if (!svg) return;
+      let bars = '';
+      let x = 2;
+      for (let i = 0; i < 34; i++) {
+        const charCode = codeStr.charCodeAt(i % codeStr.length) + i * 7;
+        const w = (charCode % 3) + 1.4;
+        const h = i % 5 === 0 ? 38 : 30 + (charCode % 8);
+        const color = i % 11 === 0 ? '#38E8FF' : '#F4E2B8';
+        if (x + w < 158) {
+          bars += `<rect x="${x.toFixed(1)}" y="${(38 - h) / 2}" width="${w.toFixed(1)}" height="${h}" fill="${color}" opacity="0.88" />`;
+        }
+        x += w + ((charCode % 2) + 1.5);
+      }
+      svg.innerHTML = bars;
+    }
+
+    function syncPassPreview() {
+      const name = (document.getElementById('tf-name').value || 'Attendee Name').trim();
+      const college = (document.getElementById('tf-college').value || 'IIT Bombay, Powai').trim();
+      const role = document.getElementById('tf-role').value || 'Participant';
+      const track = document.getElementById('tf-track').value || 'AI & Agents';
+
+      document.getElementById('pass-name-display').textContent = name;
+      document.getElementById('pass-college-display').textContent = college;
+      document.getElementById('pass-role-display').textContent = role.toUpperCase();
+      document.getElementById('pass-track-display').textContent = track.toUpperCase();
+      document.getElementById('pass-id-display').textContent = currentTFID;
+      document.getElementById('pass-barcode-caption').textContent = currentTFID;
+      renderBarcodeSVG(currentTFID);
+    }
+
+    function regenerateTFID() {
+      currentTFID = generateRandomTFID();
+      syncPassPreview();
+      showToast(`Generated fresh credential ${currentTFID}`);
+    }
+
+    function copyCurrentTFID() {
+      copyTextToClipboard(currentTFID, `Copied ${currentTFID} to clipboard!`);
+    }
+
+    function openPassModal(presetRole, presetTrack) {
+      if (presetRole) {
+        const roleEl = document.getElementById('tf-role');
+        if (roleEl) roleEl.value = presetRole;
+      }
+      if (presetTrack) {
+        const trackEl = document.getElementById('tf-track');
+        if (trackEl) trackEl.value = presetTrack;
+      }
+      syncPassPreview();
+      const modal = document.getElementById('pass-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePassModal() {
+      const modal = document.getElementById('pass-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Pure 2D HTML5 Canvas Export for the Official Techfest 30th Edition TF-ID Pass (1200x720 PNG)
+     */
+    function downloadPassPNG() {
+      try {
+        const name = (document.getElementById('tf-name').value || 'Attendee Name').trim();
+        const college = (document.getElementById('tf-college').value || 'IIT Bombay, Powai').trim();
+        const role = (document.getElementById('tf-role').value || 'Participant').toUpperCase();
+        const track = (document.getElementById('tf-track').value || 'AI & Agents').toUpperCase();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+
+        // Background Obsidian Gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, 1200, 720);
+        bgGrad.addColorStop(0, '#07080B');
+        bgGrad.addColorStop(0.55, '#0E1117');
+        bgGrad.addColorStop(1, '#090C13');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1200, 720);
+
+        // Subtle Blueprint Grid
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.055)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= 1200; gx += 40) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, 720);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy <= 720; gy += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(1200, gy);
+          ctx.stroke();
+        }
+
+        // Outer Gold Double Hairline Border
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, 1144, 664);
+
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(42, 42, 1116, 636);
+
+        // 2D Astrolabe Watermark on Right
+        ctx.save();
+        ctx.translate(970, 440);
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 210, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 155, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = 'rgba(56, 232, 255, 0.14)';
+        ctx.strokeRect(-110, -110, 220, 220);
+        ctx.restore();
+
+        // Header Row
+        ctx.fillStyle = '#F3F0E8';
+        ctx.font = '700 28px "Space Grotesk", sans-serif';
+        ctx.fillText('TECHFEST · IIT BOMBAY', 82, 116);
+
+        ctx.fillStyle = '#D4AF6A';
+        ctx.font = 'italic 600 32px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('An Aetherial Renaissance  —  30th Edition', 82, 158);
+
+        // Top Right ID
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#8B93A7';
+        ctx.font = '500 16px "JetBrains Mono", monospace';
+        ctx.fillText('OFFICIAL DIGITAL PASS', 1118, 106);
+
+        ctx.fillStyle = '#38E8FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText(currentTFID, 1118, 150);
+        ctx.textAlign = 'left';
+
+        // Divider Line
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(82, 194);
+        ctx.lineTo(1118, 194);
+        ctx.stroke();
+
+        // Attendee Info
+        ctx.fillStyle = '#8B93A7';
+        ctx.font = '500 16px "JetBrains Mono", monospace';
+        ctx.fillText('CREDENTIAL HOLDER', 82, 260);
+
+        ctx.fillStyle = '#F3F0E8';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        ctx.fillText(name.slice(0, 26), 82, 330);
+
+        ctx.fillStyle = '#F4E2B8';
+        ctx.font = '500 24px "JetBrains Mono", monospace';
+        ctx.fillText(college.slice(0, 38), 82, 378);
+
+        // Role Badge Pill
+        ctx.fillStyle = 'rgba(212, 175, 106, 0.16)';
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(82, 415, 240, 48);
+        ctx.strokeRect(82, 415, 240, 48);
+
+        ctx.fillStyle = '#F4E2B8';
+        ctx.font = '700 19px "JetBrains Mono", monospace';
+        ctx.fillText(role, 104, 446);
+
+        // Bottom Divider
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.24)';
+        ctx.beginPath();
+        ctx.moveTo(82, 515);
+        ctx.lineTo(1118, 515);
+        ctx.stroke();
+
+        // Footer Telemetry
+        ctx.fillStyle = '#8B93A7';
+        ctx.font = '500 17px "JetBrains Mono", monospace';
+        ctx.fillText(`TRACK:  ${track}`, 82, 566);
+        ctx.fillText('DATES:  16–18 DECEMBER 2026 · IIT BOMBAY, POWAI', 82, 602);
+        ctx.fillStyle = '#38E8FF';
+        ctx.fillText('STATUS: VERIFIED ALL-ACCESS ENTRY · TECHFEST.ORG', 82, 638);
+
+        // Draw Crisp 2D Barcode on Bottom Right
+        let bx = 815;
+        for (let i = 0; i < 42; i++) {
+          const code = currentTFID.charCodeAt(i % currentTFID.length) + i * 7;
+          const bw = (code % 3) * 1.8 + 2.5;
+          const bh = i % 5 === 0 ? 78 : 62 + (code % 14);
+          ctx.fillStyle = i % 11 === 0 ? '#38E8FF' : '#F4E2B8';
+          if (bx + bw < 1118) {
+            ctx.fillRect(bx, 545 + (78 - bh) / 2, bw, bh);
+          }
+          bx += bw + ((code % 2) * 2 + 2.5);
+        }
+        ctx.fillStyle = '#8B93A7';
+        ctx.font = '500 15px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(currentTFID, 1118, 650);
+
+        const link = document.createElement('a');
+        link.download = `Techfest-2026-${currentTFID}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast(`Downloaded ${currentTFID} Digital Pass (PNG)`);
+      } catch (err) {
+        showToast('Unable to export PNG in this browser context.');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       11. CLIPBOARD HELPER (IFRAME-SAFE execCommand) + TOAST NOTIFICATIONS
+       ------------------------------------------------------------------------- */
+    function copyTextToClipboard(text, message) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(message || `Copied: ${text}`);
+      } catch (e) {
+        showToast(`Code: ${text}`);
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto px-4 py-3 rounded-xl border border-gold/45 bg-slateDeep/95 backdrop-blur-md text-xs font-mono text-champagne shadow-[0_12px_32px_rgba(0,0,0,0.65)] flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyanPulse shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /* -------------------------------------------------------------------------
+       12. SCROLL PROGRESS, REVEAL OBSERVER, MOBILE DRAWER & CUSTOM 2D CURSOR
+       ------------------------------------------------------------------------- */
+    function initScrollAndReveals() {
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener(
+        'scroll',
+        () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+          if (bar) bar.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    }
+
+    function initCustomCursor() {
+      const ring = document.getElementById('cursor-ring');
+      const dot = document.getElementById('cursor-dot');
+      if (!ring || !dot) return;
+
+      let rx = -100, ry = -100;
+      let mx = -100, my = -100;
+
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = `${mx}px`;
+        dot.style.top = `${my}px`;
+
+        const target = e.target;
+        const interactive = target && target.closest('a, button, input, select, [role="tab"]');
+        ring.classList.toggle('is-hovering', Boolean(interactive));
+      });
+
+      function animateRing() {
+        rx += (mx - rx) * 0.18;
+        ry += (my - ry) * 0.18;
+        ring.style.left = `${rx}px`;
+        ring.style.top = `${ry}px`;
+        requestAnimationFrame(animateRing);
+      }
+      requestAnimationFrame(animateRing);
+    }
+
+    function closeMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer) drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function initNavigationAndKeyboard() {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('mobile-drawer-close');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          drawer.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileDrawer);
+      });
+
+      // Modal & Drawer Backdrops
+      const compBackdrop = document.getElementById('comp-drawer-backdrop');
+      if (compBackdrop) compBackdrop.addEventListener('click', closeCompetitionDrawer);
+
+      const passBackdrop = document.getElementById('pass-modal-backdrop');
+      if (passBackdrop) passBackdrop.addEventListener('click', closePassModal);
+
+      // Live Search Listener
+      const searchEl = document.getElementById('comp-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          activeCompSearch = e.target.value;
+          renderCompetitions();
+        });
+      }
+
+      // Live Pass Form Listeners
+      ['tf-name', 'tf-college', 'tf-role', 'tf-track'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', syncPassPreview);
+        if (el) el.addEventListener('change', syncPassPreview);
+      });
+
+      // Global Escape Key Closes Any Open Modal/Drawer
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePassModal();
+          closeCompetitionDrawer();
+          closeMobileDrawer();
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       13. BOOTSTRAP APPLICATION ON DOM LOAD
+       ------------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroCanvas();
+      initCountdown();
+      initCountUpMetrics();
+      renderRobowars();
+      renderCompetitionFilters();
+      renderCompetitions();
+      renderWorkshops();
+      renderTimeline();
+      renderZonals();
+      syncPassPreview();
+      initScrollAndReveals();
+      initCustomCursor();
+      initNavigationAndKeyboard();
+    });
+  </script>
+</body>
+</html>
